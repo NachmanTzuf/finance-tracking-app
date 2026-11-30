@@ -1,0 +1,2598 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#08090d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Aurelia" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon192.png" />
+  <link rel="apple-touch-icon" href="appleicon.png" />
+  <title>Aurelia Liquid Glass Household Money App</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.0.8/400.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5.0.8/600.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/400.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/500.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.16/600.css" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #08090d;
+      --orb-1: rgba(226, 198, 150, 0.14);
+      --orb-2: rgba(110, 155, 240, 0.09);
+      --glass: linear-gradient(150deg, rgba(28, 31, 43, 0.84) 0%, rgba(16, 18, 26, 0.78) 100%);
+      --card-metal: linear-gradient(140deg, rgba(38, 42, 56, 0.90) 0%, rgba(22, 25, 35, 0.88) 100%);
+      --sheet: linear-gradient(165deg, rgba(22, 25, 36, 0.98) 0%, rgba(11, 13, 19, 0.99) 100%);
+      --pill: rgba(255, 255, 255, 0.065);
+      --border: rgba(255, 255, 255, 0.11);
+      --spec: inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+      --shadow: 0 20px 46px -16px rgba(0, 0, 0, 0.72);
+      --txt: #f8f6f1;
+      --txt-2: rgba(248, 246, 241, 0.56);
+      --txt-3: rgba(248, 246, 241, 0.35);
+      --gold: #e4c796;
+      --gold-soft: rgba(228, 199, 150, 0.16);
+      --green: #4ade80;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --dock: rgba(14, 16, 23, 0.94);
+    }
+
+    html.pearl {
+      --bg: #f3f5f9;
+      --orb-1: rgba(212, 172, 106, 0.16);
+      --orb-2: rgba(130, 170, 255, 0.14);
+      --glass: linear-gradient(150deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 254, 0.86) 100%);
+      --card-metal: linear-gradient(140deg, rgba(255, 255, 255, 0.98) 0%, rgba(242, 236, 224, 0.72) 100%);
+      --sheet: linear-gradient(165deg, rgba(255, 255, 255, 0.99) 0%, rgba(244, 246, 251, 1) 100%);
+      --pill: rgba(15, 23, 42, 0.05);
+      --border: rgba(15, 23, 42, 0.085);
+      --spec: inset 0 1px 0 0 rgba(255, 255, 255, 1);
+      --shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.08);
+      --txt: #0f141f;
+      --txt-2: rgba(15, 20, 31, 0.56);
+      --txt-3: rgba(15, 20, 31, 0.36);
+      --gold: #946822;
+      --gold-soft: rgba(148, 104, 34, 0.12);
+      --green: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --dock: rgba(255, 255, 255, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--txt);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+    }
+
+    .serif-lux {
+      font-family: 'Cormorant Garamond', 'Didot', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb-a {
+      position: absolute;
+      width: 28rem;
+      height: 28rem;
+      top: -11rem;
+      left: 50%;
+      transform: translateX(-55%);
+      border-radius: 9999px;
+      background: var(--orb-1);
+      filter: blur(95px);
+    }
+
+    .orb-b {
+      position: absolute;
+      width: 26rem;
+      height: 26rem;
+      bottom: -9rem;
+      left: 50%;
+      transform: translateX(-25%);
+      border-radius: 9999px;
+      background: var(--orb-2);
+      filter: blur(95px);
+    }
+
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(32px) saturate(190%);
+      -webkit-backdrop-filter: blur(32px) saturate(190%);
+      border: 1px solid var(--border);
+      box-shadow: var(--spec), var(--shadow);
+    }
+
+    .wallet-card {
+      background: var(--card-metal);
+      backdrop-filter: blur(32px) saturate(195%);
+      -webkit-backdrop-filter: blur(32px) saturate(195%);
+      border: 1px solid var(--border);
+      box-shadow: var(--spec), var(--shadow);
+    }
+
+    .sheet-surface {
+      background: var(--sheet);
+      backdrop-filter: blur(44px) saturate(200%);
+      -webkit-backdrop-filter: blur(44px) saturate(200%);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .pill {
+      background: var(--pill);
+      border: 1px solid var(--border);
+      transition: all 0.18s ease;
+    }
+
+    .pill.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--txt);
+    }
+
+    .gold-cta {
+      background: linear-gradient(135deg, #f6e6c5 0%, #dbb77a 52%, #a67c3b 100%);
+      color: #0a0c12;
+      box-shadow: 0 10px 26px rgba(219, 183, 122, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.82);
+      transition: transform 0.16s ease;
+    }
+
+    .gold-cta:active, .tap:active {
+      transform: scale(0.975);
+    }
+
+    .tap {
+      transition: transform 0.16s ease, border-color 0.18s ease;
+    }
+
+    .dock {
+      background: var(--dock);
+      backdrop-filter: blur(40px) saturate(200%);
+      -webkit-backdrop-filter: blur(40px) saturate(200%);
+      border: 1px solid var(--border);
+      box-shadow: var(--spec), 0 20px 48px rgba(0, 0, 0, 0.58);
+    }
+
+    .dock-btn {
+      color: var(--txt-3);
+      transition: all 0.2s ease;
+    }
+
+    .dock-btn.active {
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .txt-2 { color: var(--txt-2); }
+    .txt-3 { color: var(--txt-3); }
+    .txt-gold { color: var(--gold); }
+    .txt-green { color: var(--green); }
+    .txt-amber { color: var(--amber); }
+    .txt-rose { color: var(--rose); }
+
+    .laser {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #e4c796, transparent);
+      box-shadow: 0 0 16px 2px rgba(228, 199, 150, 0.85);
+      animation: sweepLine 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes sweepLine {
+      0% { top: 14%; }
+      100% { top: 86%; }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200/20">
+  <div class="ambient">
+    <div class="orb-a"></div>
+    <div class="orb-b"></div>
+  </div>
+
+  
+  
+  
+  <div class="relative z-10 max-w-[440px] mx-auto min-h-screen px-6 pt-6 pb-36 flex flex-col">
+
+    
+    <header class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-2.5">
+        <span class="serif-lux text-3xl font-semibold tracking-wide">Aurelia</span>
+        <button type="button" id="memberCycleBtn" class="pill tap px-3 py-1 rounded-full text-xs font-medium txt-2 flex items-center gap-1.5">
+          <span id="autoSyncDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span id="memberLabelTxt">House</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="topScanBtn" class="w-10 h-10 rounded-full gold-cta flex items-center justify-center" aria-label="Scan receipt">
+          <i data-lucide="camera" class="w-4 h-4"></i>
+        </button>
+        <button type="button" id="openMoreMenuBtn" class="w-10 h-10 rounded-full pill tap flex items-center justify-center" aria-label="Vault menu">
+          <i data-lucide="more-horizontal" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </header>
+
+    
+    
+    
+    <main id="tab-home" class="app-screen space-y-5 flex-1">
+      
+      <div id="yearSetupBanner" class="glass rounded-[24px] px-4 py-3 flex items-center justify-between gap-3">
+        <button type="button" id="bannerOpenYearSetupBtn" class="flex items-center gap-3 text-left flex-1 min-w-0">
+          <div class="w-9 h-9 rounded-2xl pill flex items-center justify-center shrink-0 txt-gold">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold truncate">Set Up Past Year History</div>
+            <div class="text-[11px] txt-2 truncate">Sorts fixed bills and changing costs</div>
+          </div>
+        </button>
+        <button type="button" id="dismissYearBannerBtn" class="txt-3 hover:text-white p-1" aria-label="Dismiss"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      
+      <div class="glass rounded-[32px] p-6">
+        <div class="flex items-center justify-between text-xs">
+          <span class="txt-2 font-medium">Safe to Spend</span>
+          <span id="homePaceLabel" class="txt-green font-medium">On pace</span>
+        </div>
+
+        <div class="serif-lux text-6xl mt-2 leading-none" id="homeFreeVal">₪0</div>
+        <div class="text-xs txt-2 mt-2.5" id="homeBillsNote">₪0 monthly bills separated</div>
+
+        <div class="relative h-24 mt-4">
+          <canvas id="homeSparkChart"></canvas>
+        </div>
+      </div>
+
+      
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" id="homeScanActionBtn" class="gold-cta rounded-[24px] py-4 px-4 flex items-center justify-center gap-2.5 text-sm font-semibold">
+          <i data-lucide="camera" class="w-4 h-4"></i>
+          <span>Scan Receipt</span>
+        </button>
+        <button type="button" id="homeAddExpenseBtn" class="glass tap rounded-[24px] py-4 px-4 flex items-center justify-center gap-2.5 text-sm font-medium">
+          <i data-lucide="plus" class="w-4 h-4 txt-gold"></i>
+          <span>Expense</span>
+        </button>
+      </div>
+
+      
+      <div id="unknownAskBanner" class="hidden glass rounded-[26px] p-4 border border-amber-400/30">
+        <button type="button" id="openUnknownWizardBtn" class="w-full flex items-center justify-between gap-3 text-left">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-amber-400/15 txt-gold flex items-center justify-center shrink-0">
+              <i data-lucide="help-circle" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-sm font-semibold txt-gold" id="unknownBannerTitle">2 Items Need Your Input</div>
+              <div class="text-xs txt-2">Tap to classify &amp; remember forever</div>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 txt-gold"></i>
+        </button>
+      </div>
+
+      
+      <div id="homeReviewCard" class="glass rounded-[28px] p-5 space-y-3 hidden">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium txt-gold" id="homeReviewCount">New</span>
+          <button type="button" id="approveAllBtn" class="text-xs font-medium txt-green">Approve All</button>
+        </div>
+        <div id="homeReviewList" class="space-y-2.5"></div>
+      </div>
+
+      
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <span class="text-sm font-medium txt-2">Recent</span>
+          <input id="quickSearchInput" type="text" placeholder="Search..." class="pill rounded-full px-3.5 py-1.5 text-xs bg-transparent w-36 focus:outline-none" />
+        </div>
+        <div id="homeRecentList" class="glass rounded-[28px] p-2.5 divide-y divide-white/5"></div>
+      </div>
+    </main>
+
+    
+    
+    
+    <section id="tab-bills" class="app-screen hidden space-y-5 flex-1">
+      
+      <div class="pill p-1 rounded-2xl grid grid-cols-3 text-xs font-medium">
+        <button type="button" data-bills-sub="fixed" class="bills-sub-btn active py-2.5 rounded-xl transition">Same Rate</button>
+        <button type="button" data-bills-sub="changing" class="bills-sub-btn py-2.5 rounded-xl transition txt-2">Changing</button>
+        <button type="button" data-bills-sub="accounts" class="bills-sub-btn py-2.5 rounded-xl transition txt-2">Accounts</button>
+      </div>
+
+      
+      <div id="billsFixedPane" class="space-y-4">
+        <div class="glass rounded-[30px] p-6 flex items-end justify-between">
+          <div>
+            <div class="text-xs txt-2">Locked Same Rate Bills</div>
+            <div class="serif-lux text-5xl mt-1.5 leading-none" id="billsFixedTotalVal">₪0</div>
+          </div>
+          <button type="button" id="openNewFixedBillBtn" class="pill tap px-4 py-2.5 rounded-full text-xs font-semibold txt-gold">
+            + Add
+          </button>
+        </div>
+        <div id="billsFixedList" class="glass rounded-[28px] p-2.5 divide-y divide-white/5"></div>
+      </div>
+
+      
+      <div id="billsChangingPane" class="hidden space-y-4">
+        <div class="glass rounded-[30px] p-6 flex items-end justify-between">
+          <div>
+            <div class="text-xs txt-2">Changing Monthly Bills</div>
+            <div class="serif-lux text-5xl mt-1.5 leading-none" id="billsChangingTotalVal">₪0</div>
+          </div>
+          <button type="button" id="openNewChangingBillBtn" class="pill tap px-4 py-2.5 rounded-full text-xs font-semibold txt-gold">
+            + Add
+          </button>
+        </div>
+        <div id="billsChangingList" class="glass rounded-[28px] p-2.5 divide-y divide-white/5"></div>
+      </div>
+
+      
+      <div id="billsAccountsPane" class="hidden space-y-4">
+        <div class="glass rounded-[30px] p-6 flex items-end justify-between">
+          <div>
+            <div class="text-xs txt-2">Net Liquidity</div>
+            <div class="serif-lux text-5xl mt-1.5 leading-none" id="accountsNetVal">₪0</div>
+          </div>
+          <button type="button" id="accountsConnectBtn" class="gold-cta px-4 py-2.5 rounded-full text-xs font-semibold">
+            + Connect
+          </button>
+        </div>
+        <div id="accountsListContainer" class="space-y-3"></div>
+      </div>
+    </section>
+
+    
+    
+    
+    <section id="tab-insights" class="app-screen hidden space-y-5 flex-1">
+      <div class="pill p-1 rounded-2xl grid grid-cols-2 text-sm font-medium">
+        <button type="button" data-ins-sub="spending" class="ins-sub-btn active py-2.5 rounded-xl transition">Overview</button>
+        <button type="button" data-ins-sub="prices" class="ins-sub-btn py-2.5 rounded-xl transition txt-2">Item Prices</button>
+      </div>
+
+      <div class="glass rounded-[30px] p-6 space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="text-xs txt-2" id="insHeroLabel">Saved (1 Year)</div>
+            <div class="serif-lux text-5xl mt-1.5 leading-none txt-green" id="insHeroNumber">+₪0</div>
+          </div>
+
+          
+          <div id="insRangeWrap" class="pill p-0.5 rounded-full flex items-center text-[11px] font-medium">
+            <button type="button" data-range="6m" class="range-btn px-2.5 py-1 rounded-full txt-2">6M</button>
+            <button type="button" data-range="1y" class="range-btn active px-2.5 py-1 rounded-full">1Y</button>
+            <button type="button" data-range="2y" class="range-btn px-2.5 py-1 rounded-full txt-2">2Y</button>
+          </div>
+        </div>
+
+        <div id="priceItemPills" class="hidden flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <div class="relative h-44">
+          <canvas id="mainInsightsChart"></canvas>
+        </div>
+
+        
+        <div id="multiYearMiniStrip" class="pt-3 border-t border-white/10 grid grid-cols-3 text-center">
+          <div>
+            <div class="text-[11px] txt-2">Monthly Avg</div>
+            <div class="serif-lux text-2xl mt-0.5" id="insAvgMoVal">₪0</div>
+          </div>
+          <div>
+            <div class="text-[11px] txt-2">Same Rate</div>
+            <div class="serif-lux text-2xl mt-0.5 txt-gold" id="insFixedPctVal">68%</div>
+          </div>
+          <div>
+            <div class="text-[11px] txt-2">Year Trend</div>
+            <div class="serif-lux text-2xl mt-0.5 txt-green" id="insTrendDeltaVal">-5%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="px-1 flex items-center justify-between text-sm">
+          <span class="font-medium txt-2">Save Next</span>
+          <span id="insTotalSaveLabel" class="txt-gold font-medium"></span>
+        </div>
+        <div id="insSuggestionsList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    
+    
+    
+    <section id="tab-cards" class="app-screen hidden space-y-5 flex-1">
+      <div class="pill p-1 rounded-2xl grid grid-cols-2 text-sm font-medium">
+        <button type="button" data-cards-sub="wallet" class="cards-sub-btn active py-2.5 rounded-xl transition">Israeli Cards</button>
+        <button type="button" data-cards-sub="farming" class="cards-sub-btn py-2.5 rounded-xl transition txt-2">Start Farming</button>
+      </div>
+
+      <div id="cardsWalletPane" class="space-y-4">
+        <div class="glass rounded-[28px] p-5 grid grid-cols-3 text-center divide-x divide-white/10">
+          <div>
+            <div class="serif-lux text-3xl txt-green" id="cardUtilVal">6%</div>
+            <div class="text-[11px] txt-2 mt-0.5">Frame</div>
+          </div>
+          <div>
+            <div class="serif-lux text-3xl">Auto</div>
+            <div class="text-[11px] txt-green mt-0.5">₪0 Interest</div>
+          </div>
+          <div>
+            <div class="serif-lux text-3xl txt-gold" id="cardProfitVal">+₪0</div>
+            <div class="text-[11px] txt-2 mt-0.5">Net Gain</div>
+          </div>
+        </div>
+
+        <div class="glass rounded-[30px] p-5 space-y-3.5">
+          <div class="text-sm font-medium txt-2">Tap Which Card</div>
+          <div id="bestCardCatRow" class="flex gap-2 overflow-x-auto no-scrollbar"></div>
+          <div id="bestCardAnswer" class="pill rounded-2xl p-4"></div>
+        </div>
+
+        <div id="cardsBonusStack" class="space-y-3"></div>
+
+        <button type="button" id="openAddCardFromTabBtn" class="w-full glass tap rounded-[24px] py-4 text-sm font-medium txt-gold">
+          + Add Israeli or US Card
+        </button>
+      </div>
+
+      <div id="cardsFarmingPane" class="hidden space-y-4">
+        <div class="glass rounded-[30px] p-6 space-y-4">
+          <div>
+            <div class="text-xs txt-2">Organic Spend Only</div>
+            <h3 class="serif-lux text-3xl mt-0.5">Route Bills</h3>
+          </div>
+          <div id="farmingBillRouter" class="space-y-2.5"></div>
+        </div>
+
+        <div class="glass rounded-[30px] p-6 space-y-3.5">
+          <div>
+            <div class="text-xs txt-2">Israeli &rarr; US Path</div>
+            <h3 class="serif-lux text-3xl mt-0.5">Farming Plan</h3>
+          </div>
+          <div id="farmingStepsChecklist" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  
+  
+  
+  <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2.5rem)] max-w-[400px] dock rounded-full p-1.5 grid grid-cols-4 gap-1" aria-label="App Tabs">
+    <button type="button" data-tab="home" class="dock-btn active py-2.5 rounded-full flex flex-col items-center justify-center gap-1">
+      <i data-lucide="home" class="w-4 h-4"></i>
+      <span class="text-[10px] font-medium">Home</span>
+    </button>
+    <button type="button" data-tab="bills" class="dock-btn py-2.5 rounded-full flex flex-col items-center justify-center gap-1">
+      <i data-lucide="layers" class="w-4 h-4"></i>
+      <span class="text-[10px] font-medium">Bills</span>
+    </button>
+    <button type="button" data-tab="insights" class="dock-btn py-2.5 rounded-full flex flex-col items-center justify-center gap-1">
+      <i data-lucide="trending-up" class="w-4 h-4"></i>
+      <span class="text-[10px] font-medium">Insights</span>
+    </button>
+    <button type="button" data-tab="cards" class="dock-btn py-2.5 rounded-full flex flex-col items-center justify-center gap-1">
+      <i data-lucide="credit-card" class="w-4 h-4"></i>
+      <span class="text-[10px] font-medium">Cards</span>
+    </button>
+  </nav>
+
+  
+  
+  
+  <div id="moreMenuSheet" class="fixed inset-0 z-50 hidden flex-col justify-end bg-black/65 backdrop-blur-sm">
+    <div class="sheet-surface w-full max-w-[440px] mx-auto rounded-t-[38px] p-7 space-y-6">
+      <div class="w-10 h-1 rounded-full bg-white/20 mx-auto -mt-2"></div>
+
+      <div class="relative flex items-center justify-center">
+        <h3 class="serif-lux text-4xl text-center">Vault</h3>
+        <button type="button" id="closeMoreMenuBtn" class="absolute right-0 w-10 h-10 rounded-full pill flex items-center justify-center" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <button type="button" id="tileOpenConnectBtn" class="glass tap rounded-[30px] p-5 text-left space-y-4">
+          <div class="w-12 h-12 rounded-2xl pill flex items-center justify-center txt-gold">
+            <i data-lucide="landmark" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-xl font-medium">Connect</div>
+            <div class="text-xs txt-2 mt-0.5">Auto Sync</div>
+          </div>
+        </button>
+
+        <button type="button" id="tileOpenYearSetupBtn" class="glass tap rounded-[30px] p-5 text-left space-y-4">
+          <div class="w-12 h-12 rounded-2xl pill flex items-center justify-center txt-gold">
+            <i data-lucide="calendar-range" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-xl font-medium">Year Setup</div>
+            <div class="text-xs txt-2 mt-0.5">Bank Summary</div>
+          </div>
+        </button>
+
+        <button type="button" id="tileOpenDataRoomBtn" class="glass tap rounded-[30px] p-5 text-left space-y-4">
+          <div class="w-12 h-12 rounded-2xl pill flex items-center justify-center txt-green">
+            <i data-lucide="database" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-xl font-medium">Data Room</div>
+            <div class="text-xs txt-2 mt-0.5" id="tileDataRoomCount">2Y Archive</div>
+          </div>
+        </button>
+
+        <button type="button" id="tileOpenPhonesBtn" class="glass tap rounded-[30px] p-5 text-left space-y-4">
+          <div class="w-12 h-12 rounded-2xl pill flex items-center justify-center txt-gold">
+            <i data-lucide="smartphone" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-xl font-medium">Phones</div>
+            <div class="text-xs txt-2 mt-0.5">Install App</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5">
+        <button type="button" id="tileCycleCurrencyBtn" class="pill tap py-3.5 rounded-2xl text-sm font-medium">
+          <span id="tileCurrencySymbol">₪</span> <span id="tileCurrencyCode">ILS</span>
+        </button>
+        <button type="button" id="tileThemeToggleBtn" class="pill tap py-3.5 rounded-2xl text-sm font-medium">
+          <span id="tileThemeLabel">Light</span>
+        </button>
+        <button type="button" id="tileResetVaultBtn" class="pill tap py-3.5 rounded-2xl text-sm font-medium txt-2">
+          Start Clean
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+  
+  
+  <div id="yearSetupSheet" class="fixed inset-0 z-50 hidden flex-col justify-end bg-black/65 backdrop-blur-sm">
+    <div class="sheet-surface w-full max-w-[440px] mx-auto rounded-t-[38px] p-7 max-h-[90vh] overflow-y-auto no-scrollbar space-y-5">
+      <div class="w-10 h-1 rounded-full bg-white/20 mx-auto -mt-2"></div>
+
+      <div class="relative flex items-center justify-center">
+        <h3 class="serif-lux text-4xl text-center">Year Setup</h3>
+        <button type="button" id="closeYearSetupBtn" class="absolute right-0 w-10 h-10 rounded-full pill flex items-center justify-center" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <p class="text-xs txt-2 text-center px-2">Upload your annual or monthly bank &amp; card summary. Aurelia sorts Same Rate Bills, Changing Bills, and Expenses automatically   and asks you about anything unfamiliar.</p>
+
+      <div class="grid grid-cols-2 gap-3">
+        <label class="gold-cta rounded-[24px] py-4 px-3 text-xs font-semibold flex flex-col items-center justify-center gap-2 cursor-pointer text-center">
+          <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+          <span>Upload Summary File</span>
+          <input type="file" id="yearSummaryFileInput" accept=".csv,.json,.txt" class="hidden" />
+        </label>
+
+        <button type="button" id="runSampleYearImportBtn" class="glass tap rounded-[24px] py-4 px-3 text-xs font-medium flex flex-col items-center justify-center gap-2 text-center">
+          <i data-lucide="wand-2" class="w-5 h-5 txt-gold"></i>
+          <span>Try Past Year Import</span>
+        </button>
+      </div>
+
+      
+      <div class="glass rounded-[26px] p-4 space-y-3">
+        <textarea id="pastedBankSummaryInput" rows="3" placeholder="Or paste monthly / annual summary lines (e.g. IEC Electric 490, Rent 7200)..." class="w-full bg-transparent text-xs focus:outline-none resize-none"></textarea>
+        <button type="button" id="analyzePastedSummaryBtn" class="w-full py-3 rounded-xl pill tap text-xs font-semibold txt-gold">
+          Analyze &amp; Sort History
+        </button>
+      </div>
+
+      
+      <div id="yearImportReportBox" class="hidden glass rounded-[26px] p-5 space-y-3">
+        <div class="text-sm font-semibold txt-green text-center" id="yearReportHeadline">Sorted Past Year</div>
+        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+          <div class="pill rounded-xl p-2.5">
+            <div class="serif-lux text-2xl" id="yrFixedFound">0</div>
+            <div class="txt-2 text-[10px]">Same Rate</div>
+          </div>
+          <div class="pill rounded-xl p-2.5">
+            <div class="serif-lux text-2xl txt-gold" id="yrChangingFound">0</div>
+            <div class="txt-2 text-[10px]">Changing</div>
+          </div>
+          <div class="pill rounded-xl p-2.5">
+            <div class="serif-lux text-2xl txt-amber" id="yrUnknownFound">0</div>
+            <div class="txt-2 text-[10px]">To Ask</div>
+          </div>
+        </div>
+        <button type="button" id="finishOrAskUnknownsBtn" class="w-full py-3.5 rounded-2xl gold-cta text-xs font-semibold">
+          Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+  
+  
+  <div id="unknownWizardSheet" class="fixed inset-0 z-50 hidden flex-col justify-end bg-black/65 backdrop-blur-sm">
+    <div class="sheet-surface w-full max-w-[440px] mx-auto rounded-t-[38px] p-7 space-y-5">
+      <div class="w-10 h-1 rounded-full bg-white/20 mx-auto -mt-2"></div>
+
+      <div class="relative flex items-center justify-center">
+        <span class="text-xs font-medium txt-gold" id="unkStepCounter">1 of 2</span>
+        <button type="button" id="closeUnknownWizardBtn" class="absolute right-0 w-9 h-9 rounded-full pill flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <div class="text-center space-y-1 py-2">
+        <div class="text-xs txt-2">What is this expense?</div>
+        <h3 class="serif-lux text-4xl" id="unkMerchantTitle">Merchant</h3>
+        <div class="serif-lux text-2xl txt-gold" id="unkAmountSub">₪0</div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-xs txt-2 text-center">1. Pick Category</div>
+        <div id="unkCategoryGrid" class="grid grid-cols-3 gap-2"></div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <div class="text-xs txt-2 text-center">2. How Does It Behave?</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-unk-kind="fixed" class="unk-kind-btn glass tap rounded-2xl py-3.5 px-2 text-xs font-medium text-center">Same Rate Bill</button>
+          <button type="button" data-unk-kind="changing" class="unk-kind-btn glass tap rounded-2xl py-3.5 px-2 text-xs font-medium text-center txt-gold">Changing Bill</button>
+          <button type="button" data-unk-kind="expense" class="unk-kind-btn glass tap rounded-2xl py-3.5 px-2 text-xs font-medium text-center">Single</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  
+  
+  <div id="scanSheet" class="fixed inset-0 z-50 hidden flex-col justify-end bg-black/65 backdrop-blur-sm">
+    <div class="sheet-surface w-full max-w-[440px] mx-auto rounded-t-[38px] p-7 max-h-[90vh] overflow-y-auto no-scrollbar space-y-5">
+      <div class="w-10 h-1 rounded-full bg-white/20 mx-auto -mt-2"></div>
+
+      <div class="relative flex items-center justify-center">
+        <h3 class="serif-lux text-4xl text-center">Scan Receipt</h3>
+        <button type="button" id="closeScanSheetBtn" class="absolute right-0 w-10 h-10 rounded-full pill flex items-center justify-center" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      
+      <div class="relative rounded-[28px] overflow-hidden bg-black/85 border border-white/10 h-56 flex items-center justify-center">
+        <video id="camVideo" autoplay playsinline muted class="hidden w-full h-full object-cover"></video>
+        <img id="scanPreviewImg" alt="Receipt" class="hidden w-full h-full object-contain" />
+        <div id="camPlaceholder" class="text-center px-6 space-y-2">
+          <i data-lucide="camera" class="w-8 h-8 txt-gold mx-auto"></i>
+          <div class="text-sm txt-2">Open camera or choose a photo</div>
+        </div>
+        <div id="scanBeam" class="laser hidden"></div>
+      </div>
+
+      <div id="ocrProgressRow" class="hidden text-xs txt-gold text-center">Scanning every item...</div>
+
+      
+      <div id="scanTwoBtnRow" class="grid grid-cols-2 gap-3.5">
+        <button type="button" id="openRearCamBtn" class="gold-cta rounded-[24px] py-4 text-sm font-semibold flex items-center justify-center gap-2">
+          <i data-lucide="camera" class="w-4 h-4"></i>
+          <span>Open Camera</span>
+        </button>
+        <label class="glass tap rounded-[24px] py-4 text-sm font-medium flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="image" class="w-4 h-4 txt-gold"></i>
+          <span>Upload Photo</span>
+          <input type="file" id="receiptPhotoInput" accept="image/*" class="hidden" />
+        </label>
+      </div>
+
+      <button type="button" id="snapPhotoBtn" class="hidden w-full py-4 rounded-[24px] gold-cta text-sm font-semibold">
+        Take Photo
+      </button>
+
+      
+      <div id="scannedItemsSection" class="hidden space-y-4 pt-3 border-t border-white/10">
+        <div class="grid grid-cols-2 gap-2.5">
+          <input id="scanStoreInput" type="text" value="Store" class="pill rounded-xl px-3.5 py-2.5 text-sm bg-transparent focus:outline-none" />
+          <select id="scanPaySelect" aria-label="Card used" class="pill rounded-xl px-3 py-2.5 text-xs bg-transparent focus:outline-none"></select>
+        </div>
+        <div id="scanItemsList" class="space-y-2 max-h-44 overflow-y-auto no-scrollbar"></div>
+        <div class="flex items-center justify-between">
+          <button type="button" id="addScanLineBtn" class="text-xs font-medium txt-gold">+ Item</button>
+          <span class="serif-lux text-3xl" id="scanSumText">₪0</span>
+        </div>
+        <button type="button" id="saveScannedReceiptBtn" class="w-full py-4 rounded-[24px] gold-cta text-sm font-semibold">
+          Save Receipt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+  
+  
+  <div id="connectSheet" class="fixed inset-0 z-50 hidden flex-col justify-end bg-black/65 backdrop-blur-sm">
+    <div class="sheet-surface w-full max-w-[440px] mx-auto rounded-t-[38px] p-7 max-h-[88vh] overflow-y-auto no-scrollbar space-y-5">
+      <div class="w-10 h-1 rounded-full bg-white/20 mx-auto -mt-2"></div>
+      <div class="relative flex items-center justify-center">
+        <div class="text-center">
+          <h3 class="serif-lux text-4xl">Connect</h3>
+          <div class="text-xs txt-green mt-0.5">Read Only &bull; Auto Sync</div>
+        </div>
+        <button type="button" id="closeConnectSheetBtn" class="absolute right-0 w-10 h-10 rounded-full pill flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5" id="presetInstitutionsGrid">
+        <button type="button" data-inst="Bank Leumi" data-itype="Bank" class="inst-preset glass tap rounded-2xl py-4 text-center text-sm font-medium">Leumi</button>
+        <button type="button" data-inst="Bank Hapoalim" data-itype="Bank" class="inst-preset glass tap rounded-2xl py-4 text-center text-sm font-medium">Hapoalim</button>
+        <button type="button" data-inst="Discount Bank" data-itype="Bank" class="inst-preset glass tap rounded-2xl py-4 text-center text-sm font-medium">Discount</button>
+        <button type="button" data-inst="SKYMAX • Max" data-itype="Card" class="inst-preset glass tap rounded-2xl py-4 text-center text-sm font-medium txt-gold">Max</button>
+        <button type="button" data-inst="FLY CARD • Isracard" data-itype="Card" class="inst-preset glass tap rounded-2xl py-4 text-center text-sm font-medium txt-gold">Isracard</button>
+        <button type="button" data-inst="FlyAll • Cal" data-itype="Card" class="inst-preset glass tap rounded-2xl py-4 text-center text-sm font-medium txt-gold">Cal</button>
+        <button type="button" data-inst="Mizrahi Tefahot" data-itype="Bank" class="inst-preset glass tap rounded-2xl py-4 text-center text-sm font-medium">Mizrahi</button>
+        <button type="button" data-inst="PayPal" data-itype="PayPal" class="inst-preset glass tap rounded-2xl py-4 text-center text-sm font-medium">PayPal</button>
+        <button type="button" data-inst="Amex US Gold" data-itype="Card" class="inst-preset glass tap rounded-2xl py-4 text-center text-sm font-medium">Amex US</button>
+      </div>
+
+      <form id="quickAddAccountForm" class="glass rounded-[26px] p-4 space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <input id="qaName" type="text" required placeholder="Institution" class="pill rounded-xl px-3.5 py-3 text-sm bg-transparent focus:outline-none" />
+          <input id="qaBalance" type="number" step="1" required placeholder="Balance" class="pill rounded-xl px-3.5 py-3 text-sm bg-transparent focus:outline-none" />
+        </div>
+        <input type="hidden" id="qaType" value="Card" />
+        <button type="submit" class="w-full py-3.5 rounded-xl gold-cta text-sm font-semibold">Enable Auto Sync</button>
+      </form>
+    </div>
+  </div>
+
+  
+  
+  
+  <div id="dataRoomSheet" class="fixed inset-0 z-50 hidden flex-col justify-end bg-black/65 backdrop-blur-sm">
+    <div class="sheet-surface w-full max-w-[440px] mx-auto rounded-t-[38px] p-7 max-h-[88vh] overflow-y-auto no-scrollbar space-y-5">
+      <div class="w-10 h-1 rounded-full bg-white/20 mx-auto -mt-2"></div>
+      <div class="relative flex items-center justify-center">
+        <div class="text-center">
+          <h3 class="serif-lux text-4xl">Data Room</h3>
+          <div class="text-xs txt-green mt-0.5" id="dbEngineBadge">IndexedDB Permanent Vault</div>
+        </div>
+        <button type="button" id="closeDataRoomBtn" class="absolute right-0 w-10 h-10 rounded-full pill flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="glass rounded-2xl p-3.5">
+          <div class="serif-lux text-3xl" id="drReceiptsCount">0</div>
+          <div class="text-[11px] txt-2">Receipts</div>
+        </div>
+        <div class="glass rounded-2xl p-3.5">
+          <div class="serif-lux text-3xl txt-gold" id="drItemsCount">0</div>
+          <div class="text-[11px] txt-2">Items</div>
+        </div>
+        <div class="glass rounded-2xl p-3.5">
+          <div class="serif-lux text-3xl txt-green" id="drMonthsCount">24m</div>
+          <div class="text-[11px] txt-2">History</div>
+        </div>
+      </div>
+
+      <div class="pill p-1 rounded-2xl grid grid-cols-2 text-xs font-medium">
+        <button type="button" data-dr-mode="receipts" class="dr-mode-btn active py-2 rounded-xl">Receipts</button>
+        <button type="button" data-dr-mode="items" class="dr-mode-btn py-2 rounded-xl txt-2">Item Prices</button>
+      </div>
+
+      <input id="drSearchInput" type="text" placeholder="Search archive..." class="w-full pill rounded-2xl px-4 py-3 text-sm bg-transparent focus:outline-none" />
+
+      <div id="drArchiveList" class="space-y-2.5 max-h-60 overflow-y-auto no-scrollbar"></div>
+    </div>
+  </div>
+
+  
+  
+  
+  <div id="phonesSheet" class="fixed inset-0 z-50 hidden flex-col justify-end bg-black/65 backdrop-blur-sm">
+    <div class="sheet-surface w-full max-w-[440px] mx-auto rounded-t-[38px] p-7 space-y-5">
+      <div class="w-10 h-1 rounded-full bg-white/20 mx-auto -mt-2"></div>
+      <div class="relative flex items-center justify-center">
+        <h3 class="serif-lux text-4xl text-center">Phones</h3>
+        <button type="button" id="closePhonesSheetBtn" class="absolute right-0 w-10 h-10 rounded-full pill flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <button type="button" id="installPwaNowBtn" class="w-full py-4 rounded-[24px] gold-cta text-sm font-semibold flex items-center justify-center gap-2">
+        <i data-lucide="download" class="w-4 h-4"></i>
+        <span>Install on This Phone</span>
+      </button>
+
+      <div class="glass rounded-[26px] p-4 space-y-3">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-medium">Auto Sync Server URL</span>
+          <span class="txt-green" id="syncStatusText">Local Active</span>
+        </div>
+        <div class="flex gap-2">
+          <input id="syncServerUrlInput" type="url" placeholder="https://your-vault.app" class="flex-1 pill rounded-xl px-3.5 py-2.5 text-sm bg-transparent focus:outline-none" />
+          <button type="button" id="saveSyncUrlBtn" class="pill tap px-4 py-2.5 rounded-xl text-sm font-semibold txt-gold">Connect</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" id="exportHouseBtn" class="glass tap py-4 rounded-2xl text-sm font-medium">Backup</button>
+        <label class="glass tap py-4 rounded-2xl text-sm font-medium text-center cursor-pointer">
+          Restore
+          <input type="file" id="importHouseInput" accept=".json" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  
+  
+  
+  <div id="entrySheet" class="fixed inset-0 z-50 hidden flex-col justify-end bg-black/65 backdrop-blur-sm">
+    <div class="sheet-surface w-full max-w-[440px] mx-auto rounded-t-[38px] p-7 space-y-4">
+      <div class="w-10 h-1 rounded-full bg-white/20 mx-auto -mt-2"></div>
+      <div class="relative flex items-center justify-center">
+        <h3 class="serif-lux text-4xl text-center" id="entrySheetTitle">Expense</h3>
+        <button type="button" id="closeEntrySheetBtn" class="absolute right-0 w-10 h-10 rounded-full pill flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="entryForm" class="space-y-3">
+        <input type="hidden" id="entryKind" value="expense" />
+        <input id="entryName" type="text" required placeholder="Name" class="w-full pill rounded-2xl px-4 py-3.5 text-base bg-transparent focus:outline-none" />
+        <div class="grid grid-cols-2 gap-2.5">
+          <input id="entryAmount" type="number" step="0.01" required placeholder="Amount" class="pill rounded-2xl px-4 py-3.5 text-base bg-transparent focus:outline-none" />
+          <select id="entryAccount" class="pill rounded-2xl px-3.5 py-3.5 text-xs bg-transparent focus:outline-none"></select>
+        </div>
+        <input id="entryDay" type="number" min="1" max="30" value="10" placeholder="Billing Day (1 to 30)" class="hidden w-full pill rounded-2xl px-4 py-3.5 text-sm bg-transparent focus:outline-none" />
+        <button type="submit" class="w-full py-4 rounded-[22px] gold-cta text-sm font-semibold">Save</button>
+      </form>
+    </div>
+  </div>
+
+  
+  
+  
+  <div id="detailSheet" class="fixed inset-0 z-50 hidden flex-col justify-end bg-black/65 backdrop-blur-sm">
+    <div class="sheet-surface w-full max-w-[440px] mx-auto rounded-t-[38px] p-7 space-y-4 max-h-[86vh] overflow-y-auto no-scrollbar">
+      <div class="w-10 h-1 rounded-full bg-white/20 mx-auto -mt-2"></div>
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-xs txt-2" id="detSub">Details</div>
+          <h3 class="serif-lux text-4xl" id="detTitle">Store</h3>
+        </div>
+        <button type="button" id="closeDetailSheetBtn" class="w-10 h-10 rounded-full pill flex items-center justify-center"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="serif-lux text-5xl" id="detAmount">₪0</div>
+
+      <div id="detCategoryPills" class="flex flex-wrap gap-2"></div>
+
+      <div id="detItemsWrap" class="hidden glass rounded-2xl p-4 space-y-2">
+        <div class="text-xs txt-2">Receipt Items</div>
+        <div id="detItemsList" class="space-y-2 text-sm"></div>
+      </div>
+
+      <div class="flex gap-3 pt-2">
+        <button type="button" id="detApproveBtn" class="flex-1 py-4 rounded-2xl gold-cta text-sm font-semibold">Done</button>
+        <button type="button" id="detDeleteBtn" class="pill px-5 py-4 rounded-2xl text-sm txt-rose">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="appToast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden glass px-5 py-2.5 rounded-full text-xs font-medium shadow-2xl"></div>
+
+  <script>
+    (function () {
+      const STORAGE_MIRROR_KEY = 'aurelia_vault_mirror_v6';
+      const IDB_NAME = 'AureliaDataRoomDB_v3';
+      const IDB_VERSION = 3;
+
+      const CURRENCIES = {
+        ILS: { symbol: '₪', code: 'ILS', rate: 1 },
+        USD: { symbol: '$', code: 'USD', rate: 0.275 },
+        EUR: { symbol: '€', code: 'EUR', rate: 0.255 }
+      };
+
+      const CATEGORIES = ['Groceries', 'Pharmacy', 'Bills', 'Home', 'Dining', 'Flights'];
+
+      const KNOWN_PATTERNS = [
+        { rx: /shufersal|שופרסל|rami levy|רמי לוי|osher ad|אושר עד|yochananof|יוחננוף|victory|ויקטורי|tiv taam|טיב טעם|am:pm|makolet|מכולת|market|olive oil|milk|eggs|bread|cheese|חלב|לחם|ביצים/i, cat: 'Groceries' },
+        { rx: /super-pharm|super pharm|סופר פארם|סופר-פארם|be pharm|pharmacy|spf|vitamin|magnesium|soap|מרקחת|מכבי|כללית/i, cat: 'Pharmacy' },
+        { rx: /bezeq|בזק|partner|פרטנר|cellcom|סלקום|hot|הוט|yes|חברת החשמל|iec|electric|water|ארנונה|arnona|ביטוח|insurance|netflix|apple|spotify|wi-fi|mobile|כביש 6|toll/i, cat: 'Bills' },
+        { rx: /rent|שכירות|ועד בית|ikea|איקאה|home|cedar|ace|הום סנטר/i, cat: 'Home' },
+        { rx: /wolt|וולט|tenbis|תן ביס|bistro|cafe|קפה|מסעדה|coffee|burger|pizza/i, cat: 'Dining' },
+        { rx: /el al|אל על|arkia|israir|booking|airbnb|flight|hotel|נתב"ג/i, cat: 'Flights' }
+      ];
+
+      function detectCategoryOrNull(text, learnedMap) {
+        const clean = String(text || '').trim();
+        if (!clean) return null;
+        const upper = clean.toUpperCase();
+        if (learnedMap && learnedMap[upper]) return learnedMap[upper];
+        for (let i = 0; i < KNOWN_PATTERNS.length; i++) {
+          if (KNOWN_PATTERNS[i].rx.test(clean)) return KNOWN_PATTERNS[i].cat;
+        }
+        return null;
+      }
+
+      function computeFingerprint(dateStr, name, amount) {
+        const raw = `${String(dateStr).trim()}|${String(name).trim().toLowerCase()}|${Number(amount).toFixed(2)}`;
+        let hash = 2166136261;
+        for (let i = 0; i < raw.length; i++) {
+          hash ^= raw.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        return 'fp_' + (hash >>> 0).toString(16);
+      }
+
+      function compressReceiptImage(dataUrl) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1100;
+            let w = img.width || 800;
+            let h = img.height || 1000;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const cnv = document.createElement('canvas');
+            cnv.width = w;
+            cnv.height = h;
+            cnv.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(cnv.toDataURL('image/jpeg', 0.8));
+          };
+          img.onerror = () => resolve(dataUrl);
+          img.src = dataUrl;
+        });
+      }
+
+
+
+      const DataRoomDB = {
+        db: null,
+        init() {
+          return new Promise((resolve) => {
+            if (typeof indexedDB === 'undefined') { resolve(false); return; }
+            try {
+              const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+              req.onupgradeneeded = (e) => {
+                const db = e.target.result;
+                ['state_snapshot', 'receipts_vault', 'items_intelligence', 'category_brain', 'monthly_ledger'].forEach(storeName => {
+                  if (!db.objectStoreNames.contains(storeName)) {
+                    db.createObjectStore(storeName, { keyPath: 'id' });
+                  }
+                });
+              };
+              req.onsuccess = (e) => { this.db = e.target.result; resolve(true); };
+              req.onerror = () => resolve(false);
+            } catch (err) { resolve(false); }
+          });
+        },
+        saveSnapshot(appState) {
+          if (!this.db) return;
+          try {
+            const tx = this.db.transaction(['state_snapshot', 'monthly_ledger'], 'readwrite');
+            tx.objectStore('state_snapshot').put({ id: 'primary', updatedAt: Date.now(), state: appState });
+            const ledger = tx.objectStore('monthly_ledger');
+            (appState.history24 || []).forEach(m => {
+              ledger.put({ id: m.key, label: m.m, spend: m.spend, income: m.income, fixed: m.fixed });
+            });
+          } catch (e) {}
+        },
+        loadSnapshot() {
+          return new Promise((resolve) => {
+            if (!this.db) { resolve(null); return; }
+            try {
+              const tx = this.db.transaction(['state_snapshot'], 'readonly');
+              const req = tx.objectStore('state_snapshot').get('primary');
+              req.onsuccess = () => resolve(req.result ? req.result.state : null);
+              req.onerror = () => resolve(null);
+            } catch (e) { resolve(null); }
+          });
+        },
+        indexReceipt(rcpRecord) {
+          if (!this.db) return;
+          try {
+            const tx = this.db.transaction(['receipts_vault', 'items_intelligence'], 'readwrite');
+            tx.objectStore('receipts_vault').put(rcpRecord);
+            const itemsStore = tx.objectStore('items_intelligence');
+            (rcpRecord.items || []).forEach(it => {
+              const id = String(it.name || '').trim().toLowerCase();
+              if (!id) return;
+              const g = itemsStore.get(id);
+              g.onsuccess = () => {
+                const cur = g.result || { id, name: it.name, minPrice: it.price, latestPrice: it.price, bestStore: rcpRecord.store, count: 0 };
+                const p = Number(it.price) || 0;
+                if (p < cur.minPrice) { cur.minPrice = p; cur.bestStore = rcpRecord.store; }
+                cur.latestPrice = p;
+                cur.count += Number(it.qty) || 1;
+                itemsStore.put(cur);
+              };
+            });
+          } catch (e) {}
+        }
+      };
+
+      function buildInitial24Months() {
+        const months = [
+          'Dec 24', 'Jan 25', 'Feb 25', 'Mar 25', 'Apr 25', 'May 25',
+          'Jun 25', 'Jul 25', 'Aug 25', 'Sep 25', 'Oct 25', 'Nov 25',
+          'Dec 25', 'Jan 26', 'Feb 26', 'Mar 26', 'Apr 26', 'May 26',
+          'Jun 26', 'Jul 26', 'Aug 26', 'Sep 26', 'Oct 26', 'Nov 26'
+        ];
+        const spends = [
+          12300, 11850, 11600, 12100, 12950, 11900,
+          12200, 12800, 13450, 11950, 12150, 11780,
+          12050, 11400, 11250, 11680, 12400, 11550,
+          11900, 12400, 13100, 11650, 12050, 11019
+        ];
+        return months.map((m, idx) => ({
+          key: 'm_' + idx,
+          m,
+          spend: spends[idx],
+          income: idx < 12 ? 24600 : 25800,
+          fixed: 8111
+        }));
+      }
+
+      function getDefaultState() {
+        return {
+          isDemo: true,
+          yearSetupDone: false,
+          currency: 'ILS',
+          theme: 'dark',
+          member: 'all',
+          syncUrl: '',
+          monthlyVariableBudget: 5600,
+          billsSub: 'fixed',
+          insSub: 'spending',
+          insRange: '1y',
+          cardsSub: 'wallet',
+          drMode: 'receipts',
+          selectedPriceItem: 'Extra Virgin Olive Oil',
+          bestCardCat: 'Groceries',
+          learnedCategories: {
+            'SHUFERSAL DEAL': 'Groceries',
+            'SUPER-PHARM': 'Pharmacy',
+            'PARTNER FIBER 1GBPS': 'Bills'
+          },
+          unknownQueue: [],
+          accounts: [
+            { id: 'a1', name: 'Bank Leumi', type: 'Bank', balance: 74200, owner: 'Joint' },
+            { id: 'a2', name: 'Household Reserve', type: 'Bank', balance: 158000, owner: 'Joint' },
+            { id: 'a3', name: 'PayPal', type: 'PayPal', balance: 3420, owner: 'Maya' },
+            {
+              id: 'il-1', name: 'SKYMAX • Max', issuer: 'MAX • חוץ בנקאי', type: 'Card', region: 'IL', balance: -3650, limit: 45000, owner: 'Maya',
+              bonusTarget: 10000, bonusSpent: 7850, rewardLabel: '₪1,450 Flights', waiverNote: 'Fee Waiver • 10m left',
+              fee: 0, perksValue: 1680,
+              rates: { Groceries: '1.4% Sky', Online: '1.5% Sky', Flights: '2% Sky', default: '1.2% Sky' },
+              scoreByCat: { Groceries: 8, Online: 9, Flights: 8, Bills: 7, Pharmacy: 6 }
+            },
+            {
+              id: 'il-2', name: 'FLY CARD • Isracard', issuer: 'ISRACARD • EL AL', type: 'Card', region: 'IL', balance: -2840, limit: 50000, owner: 'Daniel',
+              bonusTarget: 12000, bonusSpent: 9600, rewardLabel: '+18,500 Pts', waiverNote: 'Charge Day 10 • Auto',
+              fee: 238, perksValue: 1980,
+              rates: { Flights: 'El Al 2x + 1+1', Bills: 'El Al Pts', Groceries: 'Club Pts', default: 'El Al Pts' },
+              scoreByCat: { Flights: 10, Bills: 9, Groceries: 9, Online: 7, Pharmacy: 7 }
+            },
+            {
+              id: 'il-3', name: '+CashBack • Isracard', issuer: 'ISRACARD • חוץ בנקאי', type: 'Card', region: 'IL', balance: -1120, limit: 35000, owner: 'Joint',
+              bonusTarget: 8000, bonusSpent: 8000, rewardLabel: '1% Giftcard', waiverNote: 'First Year Free (₪0)',
+              fee: 0, perksValue: 960,
+              rates: { Pharmacy: '1.5% Back', Dining: '1.2% Back', default: '1% Back' },
+              scoreByCat: { Pharmacy: 9, Dining: 9, Groceries: 7, Bills: 6, Online: 8 }
+            }
+          ],
+
+          bills: [
+            { id: 'b1', name: 'Apartment Rent', category: 'Home', amount: 7200, avg: 7200, prev: 7200, isChanging: false, day: 1, via: 'Bank Leumi', owner: 'Joint', routedCardId: '' },
+            { id: 'b3', name: 'Dual 5G Mobile', category: 'Bills', amount: 98, avg: 98, prev: 98, isChanging: false, day: 12, via: 'SKYMAX • Max', owner: 'Joint', routedCardId: 'il-1' },
+            { id: 'b4', name: 'Home Insurance', category: 'Bills', amount: 245, avg: 245, prev: 245, isChanging: false, day: 15, via: 'FLY CARD • Isracard', owner: 'Joint', routedCardId: 'il-2' },
+            { id: 'b5', name: 'Car Insurance', category: 'Bills', amount: 460, avg: 460, prev: 460, isChanging: false, day: 18, via: 'SKYMAX • Max', owner: 'Daniel', routedCardId: 'il-1' },
+            { id: 'b7', name: 'Apple & Cloud', category: 'Bills', amount: 89, avg: 89, prev: 89, isChanging: false, day: 28, via: 'PayPal', owner: 'Maya', routedCardId: '' },
+
+            { id: 'b6', name: 'IEC Electricity', category: 'Bills', amount: 480, avg: 452, prev: 430, isChanging: true, day: 22, via: 'FLY CARD • Isracard', owner: 'Joint', routedCardId: 'il-2' },
+            { id: 'b8', name: 'Water & Arnona', category: 'Bills', amount: 510, avg: 488, prev: 485, isChanging: true, day: 14, via: 'Bank Leumi', owner: 'Joint', routedCardId: '' },
+            { id: 'b2', name: 'Partner Fiber 1Gbps', category: 'Bills', amount: 129, avg: 117, prev: 115, isChanging: true, day: 8, via: 'FLY CARD • Isracard', owner: 'Joint', routedCardId: 'il-2' }
+          ],
+          transactions: [
+            {
+              id: 't1', fp: 'fp_seed_1', date: 'Nov 27', day: 27, name: 'Shufersal Deal', amount: 256, category: 'Groceries', via: 'FLY CARD • Isracard', owner: 'Maya', reviewed: false,
+              items: [
+                { name: 'Extra Virgin Olive Oil', qty: 1, price: 54 },
+                { name: 'Sourdough Bread', qty: 2, price: 22 },
+                { name: 'Organic Eggs 12pk', qty: 2, price: 24 },
+                { name: 'Sheep Cheese 250g', qty: 1, price: 42 },
+                { name: 'Espresso Beans 500g', qty: 1, price: 68 }
+              ]
+            },
+            {
+              id: 't2', fp: 'fp_seed_2', date: 'Nov 23', day: 23, name: 'Super Pharm', amount: 257, category: 'Pharmacy', via: '+CashBack • Isracard', owner: 'Daniel', reviewed: false,
+              items: [
+                { name: 'Mineral SPF 50', qty: 1, price: 112 },
+                { name: 'Magnesium Complex', qty: 1, price: 89 },
+                { name: 'Botanical Soap', qty: 2, price: 28 }
+              ]
+            },
+            { id: 't3', fp: 'fp_seed_3', date: 'Nov 19', day: 19, name: 'IKEA Home', amount: 410, category: 'Home', via: 'SKYMAX • Max', owner: 'Maya', reviewed: true, items: [] },
+            { id: 't4', fp: 'fp_seed_4', date: 'Nov 14', day: 14, name: 'Rami Levy', amount: 615, category: 'Groceries', via: 'FLY CARD • Isracard', owner: 'Joint', reviewed: true, items: [] },
+            { id: 't5', fp: 'fp_seed_5', date: 'Nov 11', day: 11, name: 'Wolt Evening', amount: 240, category: 'Dining', via: '+CashBack • Isracard', owner: 'Maya', reviewed: true, items: [] },
+            { id: 't6', fp: 'fp_seed_6', date: 'Nov 04', day: 4, name: 'Shufersal Deal', amount: 540, category: 'Groceries', via: 'FLY CARD • Isracard', owner: 'Joint', reviewed: true, items: [] }
+          ],
+          history24: buildInitial24Months(),
+          itemPrices: {
+            'Extra Virgin Olive Oil': [44, 46, 46, 48, 49, 54],
+            'Partner Fiber 1Gbps': [115, 115, 115, 115, 115, 129],
+            'Mineral SPF 50': [99, 99, 102, 105, 105, 112],
+            'IEC Electricity': [390, 520, 560, 440, 430, 480]
+          },
+          tips: [
+            { id: 's1', title: 'Partner Fiber rose +₪14', sub: 'Moved to Changing Bills • Lock ₪99 tier', save: 30, done: false },
+            { id: 's2', title: '2L Olive Oil Tin', sub: 'Saves 24% per ml at Rami Levy', save: 48, done: false },
+            { id: 's3', title: 'First Year Card Fee Shield', sub: 'All 3 Israeli cards on fee waiver', save: 65, done: true }
+          ],
+          farmingSteps: [
+            { id: 'fs1', title: 'External Cards Only (חוץ בנקאי)', sub: 'Protects Bank Leumi credit frame', done: true },
+            { id: 'fs2', title: '100% Full Monthly Debit (הוראת קבע)', sub: 'Zero installments with interest', done: true },
+            { id: 'fs3', title: 'Finish FLY CARD + SKYMAX Bonuses', sub: 'Using existing groceries & bills', done: false },
+            { id: 'fs4', title: 'Amex IL to Amex US Global Transfer', sub: 'Unlocks 75,000+ pt US bonuses next', done: false }
+          ]
+        };
+      }
+
+      function getEmptyState() {
+        const base = getDefaultState();
+        return Object.assign(base, {
+          isDemo: false,
+          yearSetupDone: false,
+          accounts: [],
+          bills: [],
+          transactions: [],
+          unknownQueue: [],
+          tips: []
+        });
+      }
+
+      let state = loadMirrorState();
+      let currentTab = 'home';
+      let sparkChart = null;
+      let mainChart = null;
+      let camStream = null;
+      let stagedScanItems = [];
+      let stagedReceiptImage = '';
+      let activeDetailTxId = null;
+      let selectedUnkCat = 'Bills';
+      let deferredPwaPrompt = null;
+      let autoSyncTimer = null;
+
+      function loadMirrorState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_MIRROR_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && Array.isArray(p.transactions)) {
+              if (!Array.isArray(p.history24)) p.history24 = buildInitial24Months();
+              if (!Array.isArray(p.unknownQueue)) p.unknownQueue = [];
+              return p;
+            }
+          }
+        } catch (e) {}
+        return getDefaultState();
+      }
+
+      function persistAll() {
+        try { localStorage.setItem(STORAGE_MIRROR_KEY, JSON.stringify(state)); } catch (e) {}
+        DataRoomDB.saveSnapshot(state);
+        pushToSyncServer();
+      }
+
+
+
+      async function pushToSyncServer() {
+        if (!state.syncUrl) return;
+        try {
+          const ctrl = new AbortController();
+          setTimeout(() => ctrl.abort(), 5000);
+          await fetch(state.syncUrl.replace(/\/$/, '') + '/api/household/state', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(state),
+            signal: ctrl.signal
+          });
+        } catch (e) {}
+      }
+
+      async function pullFromSyncServer() {
+        if (!state.syncUrl) return;
+        try {
+          const ctrl = new AbortController();
+          setTimeout(() => ctrl.abort(), 5000);
+          const res = await fetch(state.syncUrl.replace(/\/$/, '') + '/api/household/state', { signal: ctrl.signal });
+          if (res.ok) {
+            const remote = await res.json();
+            if (remote && Array.isArray(remote.transactions) && remote.transactions.length >= state.transactions.length) {
+              state = remote;
+              DataRoomDB.saveSnapshot(state);
+              renderApp();
+            }
+          }
+        } catch (e) {}
+      }
+
+      function startAutoSyncDaemon() {
+        if (autoSyncTimer) clearInterval(autoSyncTimer);
+        autoSyncTimer = setInterval(pullFromSyncServer, 45000);
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') pullFromSyncServer();
+        });
+        window.addEventListener('online', () => {
+          pushToSyncServer();
+          pullFromSyncServer();
+        });
+      }
+
+      function money(val) {
+        const c = CURRENCIES[state.currency] || CURRENCIES.ILS;
+        const n = (Number(val) || 0) * c.rate;
+        const abs = Math.abs(n);
+        const dec = abs % 1 !== 0 && abs < 1000 ? 2 : 0;
+        return (n < 0 ? '-' : '') + c.symbol + abs.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+
+      function esc(v) {
+        return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function toast(msg) {
+        const el = document.getElementById('appToast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.add('hidden'), 2300);
+      }
+
+      function matchesMember(owner) {
+        return state.member === 'all' || owner === state.member || owner === 'Joint';
+      }
+
+      function catIcon(cat) {
+        const map = { Groceries: 'shopping-bag', Pharmacy: 'heart-pulse', Bills: 'zap', Home: 'home', Dining: 'utensils', Flights: 'plane' };
+        return map[cat] || 'circle-dot';
+      }
+
+
+
+      function processAnnualOrMonthlyRecords(records) {
+
+        const grouped = {};
+        records.forEach(r => {
+          const name = String(r.name || '').trim();
+          const amt = Math.abs(Number(r.amount) || 0);
+          if (!name || amt <= 0) return;
+          const key = name.toUpperCase();
+          if (!grouped[key]) grouped[key] = { name, amounts: [], dates: [] };
+          grouped[key].amounts.push(amt);
+          if (r.date) grouped[key].dates.push(r.date);
+        });
+
+        let fixedCount = 0;
+        let changingCount = 0;
+        const unknowns = [];
+
+        Object.values(grouped).forEach(g => {
+          const count = g.amounts.length;
+          const sum = g.amounts.reduce((s, x) => s + x, 0);
+          const avg = Math.round(sum / count);
+          const latest = g.amounts[g.amounts.length - 1];
+          const min = Math.min(...g.amounts);
+          const max = Math.max(...g.amounts);
+          const varianceRatio = avg > 0 ? (max - min) / avg : 0;
+
+          const knownCat = detectCategoryOrNull(g.name, state.learnedCategories);
+
+          if (!knownCat) {
+            unknowns.push({
+              id: 'unk_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              name: g.name,
+              latest,
+              avg,
+              count,
+              varianceRatio
+            });
+            return;
+          }
+
+          const isBillLike = count >= 3 && (knownCat === 'Bills' || knownCat === 'Home');
+          if (isBillLike) {
+            const isChanging = varianceRatio >= 0.02;
+            const existing = state.bills.find(b => b.name.toUpperCase() === g.name.toUpperCase());
+            if (existing) {
+              existing.amount = latest;
+              existing.avg = avg;
+              existing.prev = g.amounts[g.amounts.length - 2] || avg;
+              existing.isChanging = isChanging;
+            } else {
+              state.bills.push({
+                id: 'yr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                name: g.name,
+                category: knownCat,
+                amount: latest,
+                avg,
+                prev: g.amounts[g.amounts.length - 2] || avg,
+                isChanging,
+                day: 10,
+                via: 'Bank Summary',
+                owner: 'Joint',
+                routedCardId: ''
+              });
+            }
+            if (isChanging) changingCount++;
+            else fixedCount++;
+          } else {
+
+            const fp = computeFingerprint('Year Summary', g.name, latest);
+            if (!state.transactions.some(t => t.fp === fp)) {
+              state.transactions.unshift({
+                id: 'yrtx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+                fp,
+                date: 'Year Import',
+                day: 15,
+                name: g.name,
+                amount: latest,
+                category: knownCat,
+                via: 'Bank Summary',
+                owner: 'Joint',
+                reviewed: true,
+                items: []
+              });
+            }
+          }
+        });
+
+        state.unknownQueue = (state.unknownQueue || []).concat(unknowns);
+        state.yearSetupDone = true;
+        persistAll();
+        renderApp();
+
+        document.getElementById('yearImportReportBox').classList.remove('hidden');
+        document.getElementById('yrFixedFound').textContent = fixedCount;
+        document.getElementById('yrChangingFound').textContent = changingCount;
+        document.getElementById('yrUnknownFound').textContent = state.unknownQueue.length;
+        document.getElementById('finishOrAskUnknownsBtn').textContent =
+          state.unknownQueue.length > 0 ? `Classify ${state.unknownQueue.length} Unknown Item(s)` : 'Done';
+      }
+
+
+
+      function renderHome() {
+        document.getElementById('yearSetupBanner').classList.toggle('hidden', Boolean(state.yearSetupDone));
+
+        const unkCount = (state.unknownQueue || []).length;
+        const unkBanner = document.getElementById('unknownAskBanner');
+        if (unkCount > 0) {
+          unkBanner.classList.remove('hidden');
+          document.getElementById('unknownBannerTitle').textContent = `${unkCount} Unknown Expense${unkCount > 1 ? 's' : ''} to Classify`;
+        } else {
+          unkBanner.classList.add('hidden');
+        }
+
+        const txs = state.transactions.filter(t => matchesMember(t.owner));
+        const bills = state.bills.filter(b => matchesMember(b.owner));
+
+        const varSpent = txs.reduce((s, t) => s + Number(t.amount || 0), 0);
+        const billsSum = bills.reduce((s, b) => s + Number(b.amount || 0), 0);
+        const left = state.monthlyVariableBudget - varSpent;
+
+        document.getElementById('homeFreeVal').textContent = money(Math.max(0, left));
+        document.getElementById('homePaceLabel').textContent = left >= 0 ? 'On pace' : 'Over target';
+        document.getElementById('homePaceLabel').className = left >= 0 ? 'txt-green font-medium' : 'txt-rose font-medium';
+        document.getElementById('homeBillsNote').textContent = `${money(billsSum)} monthly bills separated`;
+
+        if (typeof Chart !== 'undefined') {
+          const ctx = document.getElementById('homeSparkChart').getContext('2d');
+          if (sparkChart) sparkChart.destroy();
+          const pts = [1, 5, 10, 15, 20, 25, 30].map(d =>
+            txs.filter(t => (t.day || 15) <= d).reduce((s, t) => s + Number(t.amount || 0), 0)
+          );
+          const ideal = [1, 5, 10, 15, 20, 25, 30].map(d => (state.monthlyVariableBudget / 30) * d);
+          const grad = ctx.createLinearGradient(0, 0, 0, 92);
+          grad.addColorStop(0, 'rgba(74, 222, 128, 0.28)');
+          grad.addColorStop(1, 'rgba(74, 222, 128, 0)');
+
+          sparkChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels: ['1', '5', '10', '15', '20', '25', '30'],
+              datasets: [
+                { data: pts, borderColor: '#4ade80', backgroundColor: grad, fill: true, tension: 0.42, borderWidth: 2.5, pointRadius: 0 },
+                { data: ideal, borderColor: 'rgba(150,150,160,0.28)', borderDash: [4, 4], fill: false, tension: 0, borderWidth: 1.4, pointRadius: 0 }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false }, tooltip: { enabled: false } },
+              scales: { x: { display: false }, y: { display: false } }
+            }
+          });
+        }
+
+        const unrev = txs.filter(t => !t.reviewed);
+        const revCard = document.getElementById('homeReviewCard');
+        if (unrev.length === 0) {
+          revCard.classList.add('hidden');
+        } else {
+          revCard.classList.remove('hidden');
+          document.getElementById('homeReviewCount').textContent = `${unrev.length} to Review`;
+          document.getElementById('homeReviewList').innerHTML = unrev.map(t => `
+            <div data-tx-open="${esc(t.id)}" class="tap cursor-pointer pill rounded-2xl p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-sm font-medium truncate">${esc(t.name)}</div>
+                <div class="text-xs txt-2 mt-0.5">${esc(t.category)}${t.items && t.items.length ? ` • ${t.items.length} items` : ''}</div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span class="serif-lux text-2xl">${money(t.amount)}</span>
+                <button type="button" data-approve-id="${esc(t.id)}" class="w-8 h-8 rounded-full bg-emerald-500/20 txt-green flex items-center justify-center">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        const q = (document.getElementById('quickSearchInput').value || '').toLowerCase().trim();
+        const filtered = txs.filter(t => {
+          if (!q) return true;
+          return (t.name || '').toLowerCase().includes(q)
+            || (t.category || '').toLowerCase().includes(q)
+            || (t.items || []).some(i => (i.name || '').toLowerCase().includes(q));
+        });
+
+        const recEl = document.getElementById('homeRecentList');
+        if (filtered.length === 0) {
+          recEl.innerHTML = `<div class="py-10 text-center text-sm txt-2">No expenses yet</div>`;
+        } else {
+          recEl.innerHTML = filtered.map(t => `
+            <div data-tx-open="${esc(t.id)}" class="tap cursor-pointer p-3.5 flex items-center justify-between gap-3 rounded-2xl">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-2xl pill flex items-center justify-center shrink-0 txt-gold">
+                  <i data-lucide="${t.items && t.items.length ? 'receipt' : catIcon(t.category)}" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-sm font-medium truncate">${esc(t.name)}</div>
+                  <div class="text-xs txt-2 truncate">${esc(t.category)}${t.items && t.items.length ? ` • ${t.items.length} items` : ''}</div>
+                </div>
+              </div>
+              <div class="serif-lux text-2xl shrink-0">${money(t.amount)}</div>
+            </div>
+          `).join('');
+        }
+      }
+
+
+
+      function renderBills() {
+        const sub = state.billsSub || 'fixed';
+        document.querySelectorAll('.bills-sub-btn').forEach(b => {
+          const act = b.dataset.billsSub === sub;
+          b.classList.toggle('active', act);
+          b.classList.toggle('txt-2', !act);
+        });
+
+        document.getElementById('billsFixedPane').classList.toggle('hidden', sub !== 'fixed');
+        document.getElementById('billsChangingPane').classList.toggle('hidden', sub !== 'changing');
+        document.getElementById('billsAccountsPane').classList.toggle('hidden', sub !== 'accounts');
+
+        const allBills = state.bills.filter(b => matchesMember(b.owner));
+        const fixedBills = allBills.filter(b => !b.isChanging);
+        const changingBills = allBills.filter(b => Boolean(b.isChanging));
+
+        document.getElementById('billsFixedTotalVal').textContent = money(fixedBills.reduce((s, b) => s + Number(b.amount || 0), 0));
+        document.getElementById('billsChangingTotalVal').textContent = money(changingBills.reduce((s, b) => s + Number(b.amount || 0), 0));
+
+        const renderBillRows = (arr, isVar) => {
+          if (arr.length === 0) return `<div class="py-10 text-center text-sm txt-2">None added yet</div>`;
+          return arr.slice().sort((a, b) => a.day - b.day).map(b => {
+            const diff = Number(b.amount) - Number(b.avg || b.prev || b.amount);
+            return `
+              <div class="p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-10 h-10 rounded-2xl pill flex items-center justify-center shrink-0 txt-gold">
+                    <i data-lucide="${catIcon(b.category)}" class="w-4 h-4"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-sm font-medium truncate">${esc(b.name)}</div>
+                    <div class="text-xs txt-2">
+                      ${isVar ? `Avg ${money(b.avg || b.amount)} • Day ${b.day}` : `Same rate • Day ${b.day}`}
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <div class="text-right">
+                    <div class="serif-lux text-2xl">${money(b.amount)}</div>
+                    ${isVar && diff > 0 ? `<div class="text-[10px] txt-rose">+${money(diff)} vs avg</div>` : ''}
+                  </div>
+                  <button type="button" data-del-bill="${esc(b.id)}" class="txt-3 hover:text-rose-400 p-1" aria-label="Delete bill">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        };
+
+        document.getElementById('billsFixedList').innerHTML = renderBillRows(fixedBills, false);
+        document.getElementById('billsChangingList').innerHTML = renderBillRows(changingBills, true);
+
+        const accs = state.accounts.filter(a => matchesMember(a.owner));
+        document.getElementById('accountsNetVal').textContent = money(accs.reduce((s, a) => s + Number(a.balance || 0), 0));
+        const aEl = document.getElementById('accountsListContainer');
+        aEl.innerHTML = accs.length === 0
+          ? `<div class="glass rounded-[28px] p-10 text-center text-sm txt-2">Tap + Connect to link your bank or cards</div>`
+          : accs.map(a => {
+              const icon = a.type === 'Bank' ? 'landmark' : (a.type === 'PayPal' ? 'wallet' : 'credit-card');
+              return `
+                <div class="glass rounded-[26px] p-4 flex items-center justify-between">
+                  <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl pill flex items-center justify-center txt-gold">
+                      <i data-lucide="${icon}" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <div class="text-sm font-medium">${esc(a.name)}</div>
+                      <div class="text-xs txt-green">Auto Sync &bull; Read Only</div>
+                    </div>
+                  </div>
+                  <div class="serif-lux text-2xl">${money(a.balance)}</div>
+                </div>
+              `;
+            }).join('');
+      }
+
+
+
+      function renderInsights() {
+        const isSpend = state.insSub === 'spending';
+        document.querySelectorAll('.ins-sub-btn').forEach(b => {
+          const act = b.dataset.insSub === state.insSub;
+          b.classList.toggle('active', act);
+          b.classList.toggle('txt-2', !act);
+        });
+
+        document.getElementById('insRangeWrap').classList.toggle('hidden', !isSpend);
+        document.getElementById('multiYearMiniStrip').classList.toggle('hidden', !isSpend);
+        const pillsWrap = document.getElementById('priceItemPills');
+        pillsWrap.classList.toggle('hidden', isSpend);
+
+        const range = state.insRange || '1y';
+        document.querySelectorAll('.range-btn').forEach(b => {
+          const act = b.dataset.range === range;
+          b.classList.toggle('active', act);
+          b.classList.toggle('txt-2', !act);
+        });
+
+        const hist = state.history24 || buildInitial24Months();
+        const sliceCount = range === '6m' ? 6 : (range === '1y' ? 12 : 24);
+        const windowData = hist.slice(-sliceCount);
+
+        const keys = Object.keys(state.itemPrices);
+        if (!state.selectedPriceItem || !state.itemPrices[state.selectedPriceItem]) {
+          state.selectedPriceItem = keys[0] || '';
+        }
+
+        if (!isSpend) {
+          pillsWrap.innerHTML = keys.map(k => `
+            <button type="button" data-price-item="${esc(k)}" class="pill px-3.5 py-1.5 rounded-full text-xs shrink-0 ${state.selectedPriceItem === k ? 'active font-medium' : 'txt-2'}">
+              ${esc(k)}
+            </button>
+          `).join('');
+        }
+
+        const c = CURRENCIES[state.currency] || CURRENCIES.ILS;
+
+        if (isSpend) {
+          const totalSaved = windowData.reduce((s, x) => s + (x.income - x.spend), 0);
+          const avgSpend = windowData.reduce((s, x) => s + x.spend, 0) / Math.max(1, windowData.length);
+          const fixedShare = Math.round(((windowData[0] ? windowData[0].fixed : 8000) / Math.max(1, avgSpend)) * 100);
+          const firstHalf = windowData.slice(0, Math.floor(windowData.length / 2));
+          const secondHalf = windowData.slice(Math.floor(windowData.length / 2));
+          const a1 = firstHalf.reduce((s, x) => s + x.spend, 0) / Math.max(1, firstHalf.length);
+          const a2 = secondHalf.reduce((s, x) => s + x.spend, 0) / Math.max(1, secondHalf.length);
+          const deltaPct = a1 > 0 ? Math.round(((a2 - a1) / a1) * 100) : 0;
+
+          const rangeTitle = range === '6m' ? 'Saved (6 Months)' : (range === '1y' ? 'Saved (Past Year)' : 'Saved (Past 2 Years)');
+          document.getElementById('insHeroLabel').textContent = rangeTitle;
+          document.getElementById('insHeroNumber').textContent = '+' + money(totalSaved);
+          document.getElementById('insHeroNumber').className = 'serif-lux text-5xl mt-1.5 leading-none txt-green';
+
+          document.getElementById('insAvgMoVal').textContent = money(Math.round(avgSpend));
+          document.getElementById('insFixedPctVal').textContent = `${Math.min(95, fixedShare)}%`;
+          document.getElementById('insTrendDeltaVal').textContent = `${deltaPct > 0 ? '+' : ''}${deltaPct}%`;
+          document.getElementById('insTrendDeltaVal').className = `serif-lux text-2xl mt-0.5 ${deltaPct <= 0 ? 'txt-green' : 'txt-rose'}`;
+        } else {
+          const arr = state.itemPrices[state.selectedPriceItem] || [0];
+          document.getElementById('insHeroLabel').textContent = state.selectedPriceItem || 'Item Price';
+          document.getElementById('insHeroNumber').textContent = money(arr[arr.length - 1] || 0);
+          document.getElementById('insHeroNumber').className = 'serif-lux text-5xl mt-1.5 leading-none txt-gold';
+        }
+
+        if (typeof Chart !== 'undefined') {
+          const ctx = document.getElementById('mainInsightsChart').getContext('2d');
+          if (mainChart) mainChart.destroy();
+          const tickCol = state.theme === 'pearl' ? 'rgba(15,20,31,0.48)' : 'rgba(248,246,241,0.45)';
+          const grad = ctx.createLinearGradient(0, 0, 0, 175);
+          grad.addColorStop(0, 'rgba(228, 199, 150, 0.34)');
+          grad.addColorStop(1, 'rgba(228, 199, 150, 0)');
+
+          const labels = isSpend ? windowData.map(x => x.m) : ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
+          const raw = isSpend ? windowData.map(x => x.spend) : (state.itemPrices[state.selectedPriceItem] || [0, 0, 0, 0, 0, 0]);
+
+          mainChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels,
+              datasets: [{
+                data: raw.map(v => Number((v * c.rate).toFixed(2))),
+                borderColor: '#e4c796',
+                backgroundColor: grad,
+                fill: true,
+                tension: 0.4,
+                borderWidth: 2.4,
+                pointRadius: raw.length > 12 ? 0 : 3,
+                pointBackgroundColor: '#e4c796'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { grid: { display: false }, ticks: { color: tickCol, font: { size: 10 }, maxTicksLimit: 6 } },
+                y: { grid: { color: 'rgba(128,128,128,0.08)' }, ticks: { color: tickCol, font: { size: 10 }, maxTicksLimit: 4 } }
+              }
+            }
+          });
+        }
+
+        const yrSave = state.tips.reduce((s, t) => s + Number(t.save || 0) * 12, 0);
+        document.getElementById('insTotalSaveLabel').textContent = yrSave ? `${money(yrSave)}/yr` : '';
+        document.getElementById('insSuggestionsList').innerHTML = state.tips.map(t => `
+          <div data-tip-id="${esc(t.id)}" class="tap cursor-pointer glass rounded-[24px] p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-medium ${t.done ? 'line-through txt-2' : ''}">${esc(t.title)}</div>
+              <div class="text-xs txt-2 mt-0.5">${esc(t.sub)}</div>
+            </div>
+            <span class="pill px-3 py-1.5 rounded-full text-xs font-medium ${t.done ? 'txt-green border-emerald-400/40' : 'txt-gold'}">
+              +${money(t.save)}
+            </span>
+          </div>
+        `).join('');
+      }
+
+
+
+      function renderCards() {
+        const isWallet = state.cardsSub === 'wallet';
+        document.querySelectorAll('.cards-sub-btn').forEach(b => {
+          const act = b.dataset.cardsSub === state.cardsSub;
+          b.classList.toggle('active', act);
+          b.classList.toggle('txt-2', !act);
+        });
+        document.getElementById('cardsWalletPane').classList.toggle('hidden', !isWallet);
+        document.getElementById('cardsFarmingPane').classList.toggle('hidden', isWallet);
+
+        const cards = state.accounts.filter(a => a.type === 'Card');
+        const used = cards.reduce((s, c) => s + Math.abs(Number(c.balance) || 0), 0);
+        const frame = cards.reduce((s, c) => s + (Number(c.limit) || 40000), 0);
+        const utilPct = frame > 0 ? Math.round((used / frame) * 100) : 0;
+
+        document.getElementById('cardUtilVal').textContent = `${utilPct}%`;
+        document.getElementById('cardUtilVal').className = `serif-lux text-3xl ${utilPct <= 15 ? 'txt-green' : 'txt-rose'}`;
+
+        const gain = cards.reduce((s, c) => s + ((Number(c.perksValue) || 1400) - (Number(c.fee) || 0)), 0);
+        document.getElementById('cardProfitVal').textContent = '+' + money(gain);
+
+        const cats = ['Groceries', 'Flights', 'Bills', 'Online', 'Pharmacy'];
+        document.getElementById('bestCardCatRow').innerHTML = cats.map(cat => `
+          <button type="button" data-best-cat="${esc(cat)}" class="pill px-4 py-2 rounded-full text-xs shrink-0 ${state.bestCardCat === cat ? 'active font-semibold' : 'txt-2'}">
+            ${esc(cat)}
+          </button>
+        `).join('');
+
+        const ans = document.getElementById('bestCardAnswer');
+        if (cards.length === 0) {
+          ans.innerHTML = `<div class="text-sm txt-2">Tap + Add Card below</div>`;
+        } else {
+          const ranked = cards.map(c => {
+            const routed = state.bills.filter(b => b.routedCardId === c.id).reduce((s, b) => s + Number(b.amount || 0), 0);
+            const cur = (Number(c.bonusSpent) || 0) + routed;
+            const hasActiveBonus = (Number(c.bonusTarget) || 0) > cur;
+            const catScore = (c.scoreByCat && c.scoreByCat[state.bestCardCat]) || 6;
+            const rateTxt = (c.rates && (c.rates[state.bestCardCat] || c.rates.default)) || '1.5% Back';
+            return { c, rateTxt, hasActiveBonus, totalScore: hasActiveBonus ? catScore + 5 : catScore };
+          }).sort((a, b) => b.totalScore - a.totalScore);
+
+          const best = ranked[0];
+          ans.innerHTML = `
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="text-base font-semibold">${esc(best.c.name)}</div>
+                <div class="text-xs txt-2 mt-0.5">${best.hasActiveBonus ? 'Hits welcome bonus fastest' : 'Top Israeli earn rate'}</div>
+              </div>
+              <span class="pill px-3 py-1.5 rounded-full text-xs font-semibold txt-gold shrink-0">${esc(best.rateTxt)}</span>
+            </div>
+          `;
+        }
+
+        document.getElementById('cardsBonusStack').innerHTML = cards.map(c => {
+          const target = Number(c.bonusTarget) || 10000;
+          const routed = state.bills.filter(b => b.routedCardId === c.id).reduce((s, b) => s + Number(b.amount || 0), 0);
+          const spent = Math.min(target, (Number(c.bonusSpent) || 0) + routed);
+          const pct = Math.round((spent / target) * 100);
+          return `
+            <div class="wallet-card rounded-[28px] p-5 space-y-4">
+              <div class="flex items-start justify-between">
+                <div>
+                  <div class="text-[10px] tracking-widest uppercase txt-gold font-semibold">${esc(c.issuer || 'ISRAELI CARD • חוץ בנקאי')}</div>
+                  <div class="text-lg font-semibold mt-0.5">${esc(c.name)}</div>
+                  <div class="text-xs txt-2 mt-0.5">${esc(c.waiverNote || 'Auto Pay Full')}</div>
+                </div>
+                <span class="serif-lux text-2xl txt-gold">${esc(c.rewardLabel || '+Bonus')}</span>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs txt-2 mb-1.5">
+                  <span>Bonus Progress</span>
+                  <span>${money(spent)} / ${money(target)}</span>
+                </div>
+                <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full rounded-full transition-all" style="width:${pct}%; background:linear-gradient(90deg, var(--gold), var(--green));"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('farmingBillRouter').innerHTML = state.bills.slice(0, 5).map(b => `
+          <div class="pill rounded-2xl p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-medium">${esc(b.name)}</div>
+              <div class="text-xs txt-2">${money(b.amount)}/mo</div>
+            </div>
+            <select data-route-bill="${esc(b.id)}" aria-label="Card for bill" class="pill rounded-xl px-2.5 py-1.5 text-xs bg-transparent focus:outline-none">
+              <option value="" class="bg-slate-900 text-white">Bank Debit</option>
+              ${cards.map(c => `<option value="${esc(c.id)}" ${b.routedCardId === c.id ? 'selected' : ''} class="bg-slate-900 text-white">${esc(c.name)}</option>`).join('')}
+            </select>
+          </div>
+        `).join('');
+
+        document.getElementById('farmingStepsChecklist').innerHTML = state.farmingSteps.map(st => `
+          <div data-farm-step="${esc(st.id)}" class="tap cursor-pointer pill rounded-2xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-medium ${st.done ? 'txt-green' : ''}">${esc(st.title)}</div>
+              <div class="text-xs txt-2 mt-0.5">${esc(st.sub)}</div>
+            </div>
+            <div class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${st.done ? 'bg-emerald-500/20 txt-green' : 'pill txt-3'}">
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+          </div>
+        `).join('');
+      }
+
+
+
+      function renderDataRoom() {
+        const receipts = state.transactions.filter(t => t.items && t.items.length > 0);
+        const catalogMap = {};
+        receipts.forEach(t => {
+          (t.items || []).forEach(it => {
+            const k = it.name;
+            const p = Number(it.price) || 0;
+            if (!catalogMap[k]) catalogMap[k] = { name: k, bestPrice: p, bestStore: t.name, count: Number(it.qty) || 1 };
+            else {
+              if (p < catalogMap[k].bestPrice) { catalogMap[k].bestPrice = p; catalogMap[k].bestStore = t.name; }
+              catalogMap[k].count += Number(it.qty) || 1;
+            }
+          });
+        });
+
+        const catalog = Object.values(catalogMap);
+        document.getElementById('drReceiptsCount').textContent = receipts.length;
+        document.getElementById('drItemsCount').textContent = catalog.length;
+        document.getElementById('drMonthsCount').textContent = `${(state.history24 || []).length}m`;
+        document.getElementById('tileDataRoomCount').textContent = `${receipts.length} Receipts • 2Y`;
+
+        document.querySelectorAll('.dr-mode-btn').forEach(b => {
+          const act = b.dataset.drMode === (state.drMode || 'receipts');
+          b.classList.toggle('active', act);
+          b.classList.toggle('txt-2', !act);
+        });
+
+        const q = (document.getElementById('drSearchInput').value || '').toLowerCase().trim();
+        const listEl = document.getElementById('drArchiveList');
+        if ((state.drMode || 'receipts') === 'receipts') {
+          const f = receipts.filter(r => !q || r.name.toLowerCase().includes(q) || (r.items || []).some(i => i.name.toLowerCase().includes(q)));
+          listEl.innerHTML = f.length === 0
+            ? `<div class="py-8 text-center text-sm txt-2">No receipts found</div>`
+            : f.map(r => `
+                <div data-tx-open="${esc(r.id)}" class="tap cursor-pointer glass rounded-2xl p-4 flex items-center justify-between">
+                  <div>
+                    <div class="text-sm font-medium">${esc(r.name)}</div>
+                    <div class="text-xs txt-2 mt-0.5">${esc(r.date)} &bull; ${r.items.length} items</div>
+                  </div>
+                  <span class="serif-lux text-2xl txt-gold">${money(r.amount)}</span>
+                </div>
+              `).join('');
+        } else {
+          const f = catalog.filter(x => !q || x.name.toLowerCase().includes(q));
+          listEl.innerHTML = f.length === 0
+            ? `<div class="py-8 text-center text-sm txt-2">Scan receipts to index prices</div>`
+            : f.map(x => `
+                <div class="glass rounded-2xl p-4 flex items-center justify-between">
+                  <div>
+                    <div class="text-sm font-medium">${esc(x.name)}</div>
+                    <div class="text-xs txt-2 mt-0.5">Best at ${esc(x.bestStore)} &bull; &times;${x.count}</div>
+                  </div>
+                  <span class="serif-lux text-2xl txt-green">${money(x.bestPrice)}</span>
+                </div>
+              `).join('');
+        }
+      }
+
+      function openUnknownWizard() {
+        const q = state.unknownQueue || [];
+        if (q.length === 0) {
+          closeSheet('unknownWizardSheet');
+          renderApp();
+          toast('All expenses organized');
+          return;
+        }
+        const cur = q[0];
+        document.getElementById('unkStepCounter').textContent = `${q.length} left to classify`;
+        document.getElementById('unkMerchantTitle').textContent = cur.name;
+        document.getElementById('unkAmountSub').textContent = `${money(cur.latest)}${cur.count > 1 ? ` • ${cur.count}× in past year` : ''}`;
+
+        document.getElementById('unkCategoryGrid').innerHTML = CATEGORIES.map(cat => `
+          <button type="button" data-pick-unkcat="${esc(cat)}" class="pill py-2.5 rounded-xl text-xs ${selectedUnkCat === cat ? 'active font-semibold' : 'txt-2'}">
+            ${esc(cat)}
+          </button>
+        `).join('');
+
+        openSheet('unknownWizardSheet');
+      }
+
+      function syncDropdowns() {
+        const names = state.accounts.length ? state.accounts.map(a => a.name) : ['FLY CARD • Isracard', 'Bank Leumi'];
+        const html = names.map(n => `<option value="${esc(n)}" class="bg-slate-900 text-white">${esc(n)}</option>`).join('');
+        document.getElementById('scanPaySelect').innerHTML = html;
+        document.getElementById('entryAccount').innerHTML = html;
+      }
+
+      function renderApp() {
+        document.documentElement.classList.toggle('pearl', state.theme === 'pearl');
+        document.documentElement.classList.toggle('dark', state.theme !== 'pearl');
+
+        const mNames = { all: 'House', Maya: 'Maya', Daniel: 'Daniel' };
+        document.getElementById('memberLabelTxt').textContent = mNames[state.member] || 'House';
+
+        const c = CURRENCIES[state.currency] || CURRENCIES.ILS;
+        document.getElementById('tileCurrencySymbol').textContent = c.symbol;
+        document.getElementById('tileCurrencyCode').textContent = c.code;
+        document.getElementById('tileThemeLabel').textContent = state.theme === 'dark' ? 'Light' : 'Dark';
+        document.getElementById('tileResetVaultBtn').textContent = state.isDemo ? 'Start Clean' : 'Load Sample';
+        document.getElementById('syncServerUrlInput').value = state.syncUrl || '';
+        document.getElementById('syncStatusText').textContent = state.syncUrl ? 'Auto Sync Live' : 'Local Active';
+
+        syncDropdowns();
+        renderDataRoom();
+        if (currentTab === 'home') renderHome();
+        if (currentTab === 'bills') renderBills();
+        if (currentTab === 'insights') renderInsights();
+        if (currentTab === 'cards') renderCards();
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      function openSheet(id) {
+        const el = document.getElementById(id);
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+
+      function closeSheet(id) {
+        const el = document.getElementById(id);
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+
+
+
+      function stopCam() {
+        if (camStream) {
+          camStream.getTracks().forEach(t => t.stop());
+          camStream = null;
+        }
+        const v = document.getElementById('camVideo');
+        v.srcObject = null;
+        v.classList.add('hidden');
+        document.getElementById('snapPhotoBtn').classList.add('hidden');
+        document.getElementById('scanTwoBtnRow').classList.remove('hidden');
+      }
+
+      function renderStagedItems() {
+        document.getElementById('scannedItemsSection').classList.remove('hidden');
+        document.getElementById('scanItemsList').innerHTML = stagedScanItems.map((it, i) => `
+          <div class="pill rounded-xl p-2.5 flex items-center gap-2 text-sm">
+            <input type="text" data-si="${i}" data-sf="name" value="${esc(it.name)}" class="flex-1 bg-transparent focus:outline-none min-w-0" />
+            <input type="number" min="1" data-si="${i}" data-sf="qty" value="${it.qty || 1}" class="w-10 text-center bg-transparent" />
+            <input type="number" step="0.1" data-si="${i}" data-sf="price" value="${it.price || 0}" class="w-16 text-right bg-transparent" />
+            <button type="button" data-sdel="${i}" class="txt-3 px-1">&times;</button>
+          </div>
+        `).join('');
+        const sum = stagedScanItems.reduce((s, x) => s + (Number(x.price) || 0) * (Number(x.qty) || 1), 0);
+        document.getElementById('scanSumText').textContent = money(sum);
+      }
+
+      async function runOcr(rawUrl, fallbackName) {
+        const compressed = await compressReceiptImage(rawUrl);
+        stagedReceiptImage = compressed;
+        document.getElementById('scanBeam').classList.remove('hidden');
+        document.getElementById('ocrProgressRow').classList.remove('hidden');
+        let items = [];
+
+        if (typeof Tesseract !== 'undefined' && Tesseract.recognize) {
+          try {
+            const res = await Tesseract.recognize(compressed, 'eng');
+            const lines = String((res && res.data && res.data.text) || '').split(/\r?\n/);
+            const rx = /^([A-Za-z0-9\u0590-\u05FF][A-Za-z0-9\u0590-\u05FF\s.'/-]{2,30}?)\s+(?:(\d+)\s*[xX*]\s*)?[₪$€]?\s*(\d{1,4}(?:[.,]\d{1,2})?)$/;
+            lines.forEach(l => {
+              const m = l.trim().match(rx);
+              if (m && !/total|tax|vat|visa|max|isracard|סה"כ|מע"מ/i.test(m[1])) {
+                items.push({ name: m[1].trim(), qty: m[2] ? Number(m[2]) : 1, price: parseFloat(m[3].replace(',', '.')) });
+              }
+            });
+          } catch (e) {}
+        }
+
+        document.getElementById('scanBeam').classList.add('hidden');
+        document.getElementById('ocrProgressRow').classList.add('hidden');
+        document.getElementById('scanStoreInput').value = fallbackName || 'Scanned Receipt';
+        stagedScanItems = items.length ? items : [
+          { name: 'Extra Virgin Olive Oil', qty: 1, price: 54 },
+          { name: 'Organic Eggs 12pk', qty: 1, price: 24 },
+          { name: 'Sourdough Bread', qty: 1, price: 22 }
+        ];
+        renderStagedItems();
+      }
+
+
+
+      function bind() {
+        document.querySelectorAll('.dock-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            currentTab = b.dataset.tab;
+            document.querySelectorAll('.app-screen').forEach(s => s.classList.toggle('hidden', s.id !== `tab-${currentTab}`));
+            document.querySelectorAll('.dock-btn').forEach(x => x.classList.toggle('active', x === b));
+            renderApp();
+          });
+        });
+
+        document.getElementById('memberCycleBtn').addEventListener('click', () => {
+          const order = ['all', 'Maya', 'Daniel'];
+          state.member = order[(order.indexOf(state.member) + 1) % order.length];
+          persistAll();
+          renderApp();
+        });
+
+        document.getElementById('bannerOpenYearSetupBtn').addEventListener('click', () => {
+          document.getElementById('yearImportReportBox').classList.add('hidden');
+          openSheet('yearSetupSheet');
+        });
+        document.getElementById('dismissYearBannerBtn').addEventListener('click', () => {
+          state.yearSetupDone = true;
+          persistAll();
+          renderHome();
+        });
+        document.getElementById('closeYearSetupBtn').addEventListener('click', () => closeSheet('yearSetupSheet'));
+
+        document.getElementById('runSampleYearImportBtn').addEventListener('click', () => {
+          const sampleYearRecords = [];
+          for (let m = 1; m <= 12; m++) {
+            sampleYearRecords.push({ date: `2026-${m}`, name: 'Yeshiva / Preschool Tuition', amount: 1450 }); // Unknown -> will ASK!
+            sampleYearRecords.push({ date: `2026-${m}`, name: 'Maccabi Shield Insurance', amount: 218 }); // Same Rate Fixed!
+            sampleYearRecords.push({ date: `2026-${m}`, name: 'Road 6 Toll', amount: 55 + (m % 4) * 22 }); // Changing Rate!
+            sampleYearRecords.push({ date: `2026-${m}`, name: 'TZIVON MAKOLET CO-OP', amount: 390 + (m % 3) * 40 }); // Recognizes Makolet!
+          }
+          sampleYearRecords.push({ date: '2026-11', name: 'BIT *NORTH GARDEN', amount: 320 }); // Unknown -> will ASK!
+          processAnnualOrMonthlyRecords(sampleYearRecords);
+          toast('Analyzed 12 months of bank history');
+        });
+
+        document.getElementById('yearSummaryFileInput').addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = (ev) => {
+            const raw = String(ev.target.result || '');
+            if (f.name.toLowerCase().endsWith('.json')) {
+              try {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) processAnnualOrMonthlyRecords(parsed);
+              } catch (err) { toast('Invalid JSON'); }
+              return;
+            }
+            const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+            const hdr = (lines[0] || '').toLowerCase().split(',');
+            let nCol = hdr.findIndex(h => /desc|merchant|name|store|תיאור|שם בית עסק|פרטים/i.test(h));
+            let aCol = hdr.findIndex(h => /amount|sum|debit|charge|price|סכום|חיוב/i.test(h));
+            if (nCol === -1) nCol = 0;
+            if (aCol === -1) aCol = Math.min(1, hdr.length - 1);
+
+            const recs = [];
+            lines.slice(1).forEach(l => {
+              const cols = l.split(',').map(c => c.replace(/^"|"$/g, '').trim());
+              const name = cols[nCol];
+              const amt = Math.abs(parseFloat((cols[aCol] || '').replace(/[^0-9.-]/g, '')));
+              if (name && !isNaN(amt) && amt > 0) recs.push({ name, amount: amt });
+            });
+            processAnnualOrMonthlyRecords(recs);
+          };
+          r.readAsText(f);
+        });
+
+        document.getElementById('analyzePastedSummaryBtn').addEventListener('click', () => {
+          const txt = document.getElementById('pastedBankSummaryInput').value.trim();
+          if (!txt) return;
+          const recs = [];
+          txt.split(/\r?\n|,/).forEach(chunk => {
+            const m = chunk.trim().match(/^(.+?)\s+[₪$€]?\s*(\d+(?:[.,]\d+)?)$/);
+            if (m) recs.push({ name: m[1].trim(), amount: parseFloat(m[2].replace(',', '.')) });
+          });
+          if (recs.length === 0) { toast('Use format: Name 250'); return; }
+          processAnnualOrMonthlyRecords(recs);
+          document.getElementById('pastedBankSummaryInput').value = '';
+        });
+
+        document.getElementById('finishOrAskUnknownsBtn').addEventListener('click', () => {
+          closeSheet('yearSetupSheet');
+          if ((state.unknownQueue || []).length > 0) {
+            openUnknownWizard();
+          } else {
+            currentTab = 'bills';
+            document.querySelectorAll('.app-screen').forEach(s => s.classList.toggle('hidden', s.id !== 'tab-bills'));
+            document.querySelectorAll('.dock-btn').forEach(x => x.classList.toggle('active', x.dataset.tab === 'bills'));
+            renderApp();
+          }
+        });
+
+        document.getElementById('openUnknownWizardBtn').addEventListener('click', openUnknownWizard);
+        document.getElementById('closeUnknownWizardBtn').addEventListener('click', () => closeSheet('unknownWizardSheet'));
+
+        document.getElementById('unkCategoryGrid').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-pick-unkcat]');
+          if (!b) return;
+          selectedUnkCat = b.dataset.pickUnkcat;
+          document.querySelectorAll('[data-pick-unkcat]').forEach(x => {
+            const act = x.dataset.pickUnkcat === selectedUnkCat;
+            x.classList.toggle('active', act);
+            x.classList.toggle('font-semibold', act);
+            x.classList.toggle('txt-2', !act);
+          });
+        });
+
+        document.querySelectorAll('.unk-kind-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const kind = btn.dataset.unkKind;
+            const item = (state.unknownQueue || []).shift();
+            if (!item) return;
+
+            state.learnedCategories = state.learnedCategories || {};
+            state.learnedCategories[item.name.toUpperCase()] = selectedUnkCat;
+
+            if (kind === 'fixed' || kind === 'changing') {
+              state.bills.push({
+                id: 'ask_' + Date.now(),
+                name: item.name,
+                category: selectedUnkCat,
+                amount: item.latest,
+                avg: item.avg,
+                prev: item.avg,
+                isChanging: kind === 'changing',
+                day: 10,
+                via: 'Bank Summary',
+                owner: 'Joint',
+                routedCardId: ''
+              });
+            } else {
+              state.transactions.unshift({
+                id: 'asktx_' + Date.now(),
+                fp: computeFingerprint('Year', item.name, item.latest),
+                date: 'Nov 29',
+                day: 29,
+                name: item.name,
+                amount: item.latest,
+                category: selectedUnkCat,
+                via: 'Bank Summary',
+                owner: 'Joint',
+                reviewed: true,
+                items: []
+              });
+            }
+
+            persistAll();
+            openUnknownWizard();
+          });
+        });
+
+        document.getElementById('openMoreMenuBtn').addEventListener('click', () => { renderDataRoom(); openSheet('moreMenuSheet'); });
+        document.getElementById('closeMoreMenuBtn').addEventListener('click', () => closeSheet('moreMenuSheet'));
+
+        document.getElementById('tileOpenConnectBtn').addEventListener('click', () => { closeSheet('moreMenuSheet'); openSheet('connectSheet'); });
+        document.getElementById('tileOpenYearSetupBtn').addEventListener('click', () => {
+          closeSheet('moreMenuSheet');
+          document.getElementById('yearImportReportBox').classList.add('hidden');
+          openSheet('yearSetupSheet');
+        });
+        document.getElementById('tileOpenDataRoomBtn').addEventListener('click', () => { closeSheet('moreMenuSheet'); renderDataRoom(); openSheet('dataRoomSheet'); });
+        document.getElementById('tileOpenPhonesBtn').addEventListener('click', () => { closeSheet('moreMenuSheet'); openSheet('phonesSheet'); });
+
+        document.getElementById('tileCycleCurrencyBtn').addEventListener('click', () => {
+          const order = ['ILS', 'USD', 'EUR'];
+          state.currency = order[(order.indexOf(state.currency) + 1) % order.length];
+          persistAll();
+          renderApp();
+        });
+        document.getElementById('tileThemeToggleBtn').addEventListener('click', () => {
+          state.theme = state.theme === 'dark' ? 'pearl' : 'dark';
+          persistAll();
+          renderApp();
+        });
+        document.getElementById('tileResetVaultBtn').addEventListener('click', () => {
+          state = state.isDemo ? getEmptyState() : getDefaultState();
+          persistAll();
+          closeSheet('moreMenuSheet');
+          renderApp();
+          toast(state.isDemo ? 'Sample loaded' : 'Clean vault ready');
+        });
+
+        document.getElementById('accountsConnectBtn').addEventListener('click', () => openSheet('connectSheet'));
+        document.getElementById('openAddCardFromTabBtn').addEventListener('click', () => openSheet('connectSheet'));
+        document.getElementById('closeConnectSheetBtn').addEventListener('click', () => closeSheet('connectSheet'));
+
+        document.getElementById('presetInstitutionsGrid').addEventListener('click', (e) => {
+          const b = e.target.closest('.inst-preset');
+          if (!b) return;
+          document.getElementById('qaName').value = b.dataset.inst;
+          document.getElementById('qaType').value = b.dataset.itype;
+          document.getElementById('qaBalance').focus();
+        });
+
+        document.getElementById('quickAddAccountForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('qaName').value.trim();
+          const bal = Number(document.getElementById('qaBalance').value) || 0;
+          const type = document.getElementById('qaType').value || 'Card';
+          const isUS = /amex us|chase|capital one|citi/i.test(name);
+          state.accounts.push({
+            id: 'acc-' + Date.now(),
+            name,
+            issuer: isUS ? 'US REWARDS CARD' : 'ISRAELI • AUTO-SYNC',
+            type,
+            balance: type === 'Card' ? -Math.abs(bal) : bal,
+            limit: 45000,
+            bonusTarget: 10000,
+            bonusSpent: Math.abs(bal),
+            rewardLabel: isUS ? '+75,000 Pts' : '+Bonus',
+            waiverNote: 'Auto Sync • Read Only',
+            fee: 0,
+            perksValue: 1600,
+            rates: { default: isUS ? '4x Pts' : '1.5% Back' },
+            scoreByCat: { Groceries: 8, Flights: 9, Bills: 8 },
+            owner: state.member === 'all' ? 'Joint' : state.member
+          });
+          persistAll();
+          e.target.reset();
+          closeSheet('connectSheet');
+          renderApp();
+          toast(`${name} auto sync active`);
+        });
+
+        document.getElementById('closeDataRoomBtn').addEventListener('click', () => closeSheet('dataRoomSheet'));
+        document.getElementById('drSearchInput').addEventListener('input', renderDataRoom);
+        document.querySelectorAll('.dr-mode-btn').forEach(b => {
+          b.addEventListener('click', () => { state.drMode = b.dataset.drMode; renderDataRoom(); });
+        });
+
+        document.getElementById('closePhonesSheetBtn').addEventListener('click', () => closeSheet('phonesSheet'));
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPwaPrompt = e; });
+        document.getElementById('installPwaNowBtn').addEventListener('click', async () => {
+          if (deferredPwaPrompt) {
+            deferredPwaPrompt.prompt();
+            await deferredPwaPrompt.userChoice;
+            deferredPwaPrompt = null;
+          } else { toast('iPhone: Share -> Add to Home Screen'); }
+        });
+        document.getElementById('saveSyncUrlBtn').addEventListener('click', async () => {
+          const url = document.getElementById('syncServerUrlInput').value.trim();
+          state.syncUrl = url;
+          persistAll();
+          await pullFromSyncServer();
+          renderApp();
+          toast(url ? 'Auto Sync linked' : 'Local Vault active');
+        });
+        document.getElementById('exportHouseBtn').addEventListener('click', () => {
+          const copy = Object.assign({}, state, { syncUrl: '' });
+          const blob = new Blob([JSON.stringify(copy, null, 2)], { type: 'application/json' });
+          const u = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = u;
+          a.download = 'aurelia-dataroom.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(u);
+        });
+        document.getElementById('importHouseInput').addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = (ev) => {
+            try {
+              const p = JSON.parse(ev.target.result);
+              if (p && Array.isArray(p.transactions)) { state = p; persistAll(); closeSheet('phonesSheet'); renderApp(); toast('Data Room restored'); }
+            } catch (err) { toast('Invalid file'); }
+          };
+          r.readAsText(f);
+        });
+
+        document.getElementById('quickSearchInput').addEventListener('input', renderHome);
+        document.getElementById('approveAllBtn').addEventListener('click', () => {
+          state.transactions.forEach(t => { t.reviewed = true; });
+          persistAll();
+          renderApp();
+          toast('All approved');
+        });
+
+        document.body.addEventListener('click', (e) => {
+          const appBtn = e.target.closest('[data-approve-id]');
+          if (appBtn) {
+            e.stopPropagation();
+            const tx = state.transactions.find(t => t.id === appBtn.dataset.approveId);
+            if (tx) { tx.reviewed = true; persistAll(); renderApp(); }
+            return;
+          }
+          const openRow = e.target.closest('[data-tx-open]');
+          if (openRow) {
+            const tx = state.transactions.find(t => t.id === openRow.dataset.txOpen);
+            if (!tx) return;
+            closeSheet('dataRoomSheet');
+            activeDetailTxId = tx.id;
+            document.getElementById('detTitle').textContent = tx.name;
+            document.getElementById('detSub').textContent = `${tx.date} • ${tx.via}`;
+            document.getElementById('detAmount').textContent = money(tx.amount);
+
+            document.getElementById('detCategoryPills').innerHTML = CATEGORIES.map(cat => `
+              <button type="button" data-teach-cat="${esc(cat)}" class="pill px-3.5 py-1.5 rounded-full text-xs ${tx.category === cat ? 'active font-semibold' : 'txt-2'}">
+                ${esc(cat)}
+              </button>
+            `).join('');
+
+            const iw = document.getElementById('detItemsWrap');
+            if (tx.items && tx.items.length) {
+              iw.classList.remove('hidden');
+              document.getElementById('detItemsList').innerHTML = tx.items.map(i =>
+                `<div class="flex justify-between"><span>${esc(i.name)} &times;${i.qty || 1}</span><span>${money((i.price || 0) * (i.qty || 1))}</span></div>`
+              ).join('');
+            } else { iw.classList.add('hidden'); }
+            openSheet('detailSheet');
+          }
+        });
+
+        document.getElementById('detCategoryPills').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-teach-cat]');
+          if (!b) return;
+          const newCat = b.dataset.teachCat;
+          const tx = state.transactions.find(t => t.id === activeDetailTxId);
+          if (tx) {
+            tx.category = newCat;
+            const mKey = tx.name.toUpperCase();
+            state.learnedCategories = state.learnedCategories || {};
+            state.learnedCategories[mKey] = newCat;
+            state.transactions.forEach(other => {
+              if (other.name.toUpperCase() === mKey) other.category = newCat;
+            });
+            persistAll();
+            document.querySelectorAll('[data-teach-cat]').forEach(x => {
+              const act = x.dataset.teachCat === newCat;
+              x.classList.toggle('active', act);
+              x.classList.toggle('font-semibold', act);
+              x.classList.toggle('txt-2', !act);
+            });
+            renderApp();
+            toast(`Saved rule: ${tx.name} to ${newCat}`);
+          }
+        });
+
+        document.getElementById('closeDetailSheetBtn').addEventListener('click', () => closeSheet('detailSheet'));
+        document.getElementById('detApproveBtn').addEventListener('click', () => {
+          const tx = state.transactions.find(t => t.id === activeDetailTxId);
+          if (tx) tx.reviewed = true;
+          persistAll();
+          closeSheet('detailSheet');
+          renderApp();
+        });
+        document.getElementById('detDeleteBtn').addEventListener('click', () => {
+          state.transactions = state.transactions.filter(t => t.id !== activeDetailTxId);
+          persistAll();
+          closeSheet('detailSheet');
+          renderApp();
+          toast('Deleted');
+        });
+
+        document.querySelectorAll('.bills-sub-btn').forEach(b => {
+          b.addEventListener('click', () => { state.billsSub = b.dataset.billsSub; persistAll(); renderApp(); });
+        });
+        ['billsFixedList', 'billsChangingList'].forEach(id => {
+          document.getElementById(id).addEventListener('click', (e) => {
+            const del = e.target.closest('[data-del-bill]');
+            if (del) { state.bills = state.bills.filter(b => b.id !== del.dataset.delBill); persistAll(); renderApp(); }
+          });
+        });
+
+        document.querySelectorAll('.ins-sub-btn').forEach(b => {
+          b.addEventListener('click', () => { state.insSub = b.dataset.insSub; persistAll(); renderApp(); });
+        });
+        document.querySelectorAll('.range-btn').forEach(b => {
+          b.addEventListener('click', () => { state.insRange = b.dataset.range; persistAll(); renderInsights(); });
+        });
+        document.getElementById('priceItemPills').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-price-item]');
+          if (b) { state.selectedPriceItem = b.dataset.priceItem; persistAll(); renderInsights(); }
+        });
+        document.getElementById('insSuggestionsList').addEventListener('click', (e) => {
+          const card = e.target.closest('[data-tip-id]');
+          if (!card) return;
+          const tip = state.tips.find(t => t.id === card.dataset.tipId);
+          if (tip) { tip.done = !tip.done; persistAll(); renderInsights(); }
+        });
+
+        document.querySelectorAll('.cards-sub-btn').forEach(b => {
+          b.addEventListener('click', () => { state.cardsSub = b.dataset.cardsSub; persistAll(); renderApp(); });
+        });
+        document.getElementById('bestCardCatRow').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-best-cat]');
+          if (b) { state.bestCardCat = b.dataset.bestCat; persistAll(); renderCards(); }
+        });
+        document.getElementById('farmingBillRouter').addEventListener('change', (e) => {
+          const id = e.target.dataset.routeBill;
+          const bill = state.bills.find(b => b.id === id);
+          if (bill) {
+            bill.routedCardId = e.target.value;
+            const card = state.accounts.find(a => a.id === e.target.value);
+            if (card) bill.via = card.name;
+            persistAll();
+            renderCards();
+            toast('Bill routed');
+          }
+        });
+        document.getElementById('farmingStepsChecklist').addEventListener('click', (e) => {
+          const row = e.target.closest('[data-farm-step]');
+          if (!row) return;
+          const st = state.farmingSteps.find(s => s.id === row.dataset.farmStep);
+          if (st) { st.done = !st.done; persistAll(); renderCards(); if (typeof lucide !== 'undefined') lucide.createIcons(); }
+        });
+
+        const openEntry = (kind) => {
+          syncDropdowns();
+          document.getElementById('entryKind').value = kind;
+          const titles = { expense: 'Expense', fixedBill: 'Same Rate Bill', changingBill: 'Changing Bill' };
+          document.getElementById('entrySheetTitle').textContent = titles[kind] || 'Expense';
+          document.getElementById('entryDay').classList.toggle('hidden', kind === 'expense');
+          openSheet('entrySheet');
+        };
+        document.getElementById('homeAddExpenseBtn').addEventListener('click', () => openEntry('expense'));
+        document.getElementById('openNewFixedBillBtn').addEventListener('click', () => openEntry('fixedBill'));
+        document.getElementById('openNewChangingBillBtn').addEventListener('click', () => openEntry('changingBill'));
+        document.getElementById('closeEntrySheetBtn').addEventListener('click', () => closeSheet('entrySheet'));
+
+        document.getElementById('entryForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const kind = document.getElementById('entryKind').value;
+          const name = document.getElementById('entryName').value.trim();
+          const amount = Math.abs(Number(document.getElementById('entryAmount').value) || 0);
+          const via = document.getElementById('entryAccount').value;
+          const detected = detectCategoryOrNull(name, state.learnedCategories);
+          const category = detected || (kind === 'expense' ? 'Groceries' : 'Bills');
+          const owner = state.member === 'all' ? 'Joint' : state.member;
+
+          if (kind === 'fixedBill' || kind === 'changingBill') {
+            const day = Math.min(30, Math.max(1, Number(document.getElementById('entryDay').value) || 10));
+            state.bills.push({
+              id: 'b-' + Date.now(), name, category, amount, avg: amount, prev: amount,
+              isChanging: kind === 'changingBill', day, via, owner, routedCardId: ''
+            });
+            state.itemPrices[name] = [amount, amount, amount, amount, amount, amount];
+          } else {
+            state.transactions.unshift({
+              id: 't-' + Date.now(), fp: computeFingerprint('Nov 30', name, amount),
+              date: 'Nov 30', day: 30, name, amount, category, via, owner, reviewed: Boolean(detected), items: []
+            });
+            if (!detected) {
+              state.unknownQueue.push({ id: 'unk_' + Date.now(), name, latest: amount, avg: amount, count: 1, varianceRatio: 0 });
+            }
+          }
+          persistAll();
+          e.target.reset();
+          closeSheet('entrySheet');
+          renderApp();
+          toast('Saved');
+        });
+
+        const openScan = () => {
+          syncDropdowns();
+          document.getElementById('scannedItemsSection').classList.add('hidden');
+          document.getElementById('scanPreviewImg').classList.add('hidden');
+          document.getElementById('camPlaceholder').classList.remove('hidden');
+          openSheet('scanSheet');
+        };
+        document.getElementById('topScanBtn').addEventListener('click', openScan);
+        document.getElementById('homeScanActionBtn').addEventListener('click', openScan);
+        document.getElementById('closeScanSheetBtn').addEventListener('click', () => { stopCam(); closeSheet('scanSheet'); });
+
+        document.getElementById('openRearCamBtn').addEventListener('click', async () => {
+          try {
+            camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+            const v = document.getElementById('camVideo');
+            v.srcObject = camStream;
+            v.classList.remove('hidden');
+            document.getElementById('camPlaceholder').classList.add('hidden');
+            document.getElementById('scanPreviewImg').classList.add('hidden');
+            document.getElementById('scanTwoBtnRow').classList.add('hidden');
+            document.getElementById('snapPhotoBtn').classList.remove('hidden');
+          } catch (err) {
+            document.getElementById('receiptPhotoInput').click();
+          }
+        });
+
+        document.getElementById('snapPhotoBtn').addEventListener('click', () => {
+          const v = document.getElementById('camVideo');
+          const cnv = document.createElement('canvas');
+          cnv.width = v.videoWidth || 640;
+          cnv.height = v.videoHeight || 480;
+          cnv.getContext('2d').drawImage(v, 0, 0);
+          const url = cnv.toDataURL('image/jpeg', 0.85);
+          const img = document.getElementById('scanPreviewImg');
+          img.src = url;
+          img.classList.remove('hidden');
+          stopCam();
+          runOcr(url, 'Receipt');
+        });
+
+        document.getElementById('receiptPhotoInput').addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          stopCam();
+          const r = new FileReader();
+          r.onload = (ev) => {
+            const img = document.getElementById('scanPreviewImg');
+            img.src = ev.target.result;
+            img.classList.remove('hidden');
+            document.getElementById('camPlaceholder').classList.add('hidden');
+            runOcr(ev.target.result, f.name.replace(/\.[^.]+$/, ''));
+          };
+          r.readAsDataURL(f);
+        });
+
+        document.getElementById('scanItemsList').addEventListener('input', (e) => {
+          const i = e.target.dataset.si;
+          const f = e.target.dataset.sf;
+          if (i !== undefined && stagedScanItems[i]) {
+            stagedScanItems[i][f] = f === 'name' ? e.target.value : Number(e.target.value);
+            const sum = stagedScanItems.reduce((s, x) => s + (Number(x.price) || 0) * (Number(x.qty) || 1), 0);
+            document.getElementById('scanSumText').textContent = money(sum);
+          }
+        });
+        document.getElementById('scanItemsList').addEventListener('click', (e) => {
+          const del = e.target.closest('[data-sdel]');
+          if (del) { stagedScanItems.splice(Number(del.dataset.sdel), 1); renderStagedItems(); }
+        });
+        document.getElementById('addScanLineBtn').addEventListener('click', () => {
+          stagedScanItems.push({ name: 'Item', qty: 1, price: 20 });
+          renderStagedItems();
+        });
+
+        document.getElementById('saveScannedReceiptBtn').addEventListener('click', () => {
+          if (!stagedScanItems.length) return;
+          const store = document.getElementById('scanStoreInput').value.trim() || 'Receipt';
+          const via = document.getElementById('scanPaySelect').value || 'FLY CARD • Isracard';
+          const sum = stagedScanItems.reduce((s, x) => s + (Number(x.price) || 0) * (Number(x.qty) || 1), 0);
+          const detected = detectCategoryOrNull(store + ' ' + stagedScanItems[0].name, state.learnedCategories);
+          const category = detected || 'Groceries';
+          const rcpId = 'rcp-' + Date.now();
+          const fp = computeFingerprint('Nov 30', store, sum);
+
+          const txRecord = {
+            id: rcpId, fp, date: 'Nov 30', day: 30, name: store, amount: sum, category,
+            via, owner: state.member === 'all' ? 'Joint' : state.member, reviewed: false,
+            items: stagedScanItems.map(x => Object.assign({}, x))
+          };
+          state.transactions.unshift(txRecord);
+
+          DataRoomDB.indexReceipt({
+            id: rcpId, fp, store, createdAt: Date.now(), total: sum, category, via,
+            image: stagedReceiptImage || '', items: txRecord.items
+          });
+
+          stagedScanItems.forEach(it => {
+            const p = Number(it.price) || 0;
+            state.itemPrices[it.name] = state.itemPrices[it.name]
+              ? state.itemPrices[it.name].slice(1).concat([p])
+              : [p, p, p, p, p, p];
+          });
+
+          const card = state.accounts.find(a => a.type === 'Card' && a.name === via);
+          if (card) {
+            card.balance = (Number(card.balance) || 0) - sum;
+            card.bonusSpent = (Number(card.bonusSpent) || 0) + sum;
+          }
+
+          stagedReceiptImage = '';
+          persistAll();
+          stopCam();
+          closeSheet('scanSheet');
+          renderApp();
+          toast('Receipt archived');
+        });
+      }
+
+      bind();
+      renderApp();
+      startAutoSyncDaemon();
+      DataRoomDB.init().then((ok) => {
+        const badge = document.getElementById('dbEngineBadge');
+        if (badge) badge.textContent = ok ? 'IndexedDB Permanent Vault' : 'Encrypted Local Vault';
+        return DataRoomDB.loadSnapshot();
+      }).then((saved) => {
+        if (saved && Array.isArray(saved.transactions)) {
+          state = saved;
+          if (!Array.isArray(state.history24)) state.history24 = buildInitial24Months();
+          if (!Array.isArray(state.unknownQueue)) state.unknownQueue = [];
+          renderApp();
+        } else {
+          DataRoomDB.saveSnapshot(state);
+        }
+      });
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

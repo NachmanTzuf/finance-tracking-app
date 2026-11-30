@@ -1,5 +1,5 @@
-const CACHE_KEY = 'aurelia_cloud_pwa_v1';
-const CORE_FILES = ['./', './index.html', './manifest.webmanifest', './icon192.png', './icon512.png', './appleicon.png'];
+const CACHE_KEY = 'aurelia_cloud_pwa_v2';
+const CORE_FILES = ['./', './index.html', './manifest.webmanifest', './icon192.png', './icon512.png', './appleicon.png', './ogcover.jpg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_KEY).then((cache) => cache.addAll(CORE_FILES)));
